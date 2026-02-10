@@ -24,7 +24,7 @@ export default function artplayerPluginVttThumbnail(options: VttThumbnailOptions
       };
     }
 
-    let cues: VttCue[] = [];
+    const cues: VttCue[] = [];
     let $thumbnail: HTMLDivElement | null = null;
 
     // Parse VTT file

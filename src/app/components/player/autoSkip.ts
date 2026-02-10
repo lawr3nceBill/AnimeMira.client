@@ -4,12 +4,12 @@ type SkipRange = [number, number];
 
 export default function autoSkip(skipRanges: SkipRange[]) {
   return (art: Artplayer) => {
-    let hasSkipped: { [key: string]: boolean } = {};
+    const hasSkipped: { [key: string]: boolean } = {};
 
     const checkAndSkip = () => {
       const currentTime = art.currentTime;
 
-      skipRanges.forEach(([start, end], index) => {
+      skipRanges.forEach(([start, end]) => {
         const rangeKey = `${start}-${end}`;
 
         // If we're in a skip range and haven't skipped it yet

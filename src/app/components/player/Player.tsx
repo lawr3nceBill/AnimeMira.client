@@ -382,7 +382,7 @@ export default function Player({
       case KEY_CODES.SPACE:
         event.preventDefault();
         event.stopPropagation();
-        art.playing ? art.pause() : art.play();
+        if (art.playing) { art.pause(); } else { art.play(); }
         break;
       case KEY_CODES.ARROW_UP:
         event.preventDefault();
@@ -481,7 +481,7 @@ export default function Player({
         artplayerPluginHlsControl({
           quality: {
             setting: true,
-            getName: (level: any) => level.height + "P",
+            getName: (level: { height: number }) => level.height + "P",
             title: "Quality",
             auto: "Auto",
           },
@@ -630,7 +630,7 @@ export default function Player({
         localStorage.getItem("continueWatching") || "[]"
       );
       const currentEntry = continueWatchingList.find(
-        (item: any) => item.episodeId === episodeId
+        (item: { episodeId: string; leftAt?: number }) => item.episodeId === episodeId
       );
       if (currentEntry?.leftAt) art.currentTime = currentEntry.leftAt;
 
@@ -749,7 +749,7 @@ export default function Player({
       const $rewind = art.layers["rewind"] as HTMLDivElement;
       const $forward = art.layers["forward"] as HTMLDivElement;
 
-      Artplayer.utils.isMobile &&
+      if (Artplayer.utils.isMobile) {
         art.proxy($rewind, "dblclick", () => {
           art.currentTime = Math.max(0, art.currentTime - 10);
           const backIcon = art.layers["backwardIcon"];
@@ -760,8 +760,9 @@ export default function Player({
             }, 300);
           }
         });
+      }
 
-      Artplayer.utils.isMobile &&
+      if (Artplayer.utils.isMobile) {
         art.proxy($forward, "dblclick", () => {
           art.currentTime = Math.max(0, art.currentTime + 10);
           const fwdIcon = art.layers["forwardIcon"];
@@ -772,6 +773,7 @@ export default function Player({
             }, 300);
           }
         });
+      }
 
       // Fix settings panel height - override Artplayer's inline style
       const settingPanel = art.query('.art-setting-panel');
@@ -856,6 +858,7 @@ export default function Player({
             (sub) => sub.label.toLowerCase() === "english" && sub.default
           ) || subtitles.find((sub) => sub.label.toLowerCase() === "english");
 
+        /* eslint-disable @typescript-eslint/no-explicit-any */
         art.setting.add({
           name: "captions",
           icon: captionIcon,
@@ -884,7 +887,8 @@ export default function Player({
             art.subtitle.switch(item.url, { name: item.html });
             return item.html;
           },
-        });
+        } as any);
+        /* eslint-enable @typescript-eslint/no-explicit-any */
       }
     });
 
@@ -954,7 +958,7 @@ export default function Player({
       if (!newEntry.data_id) return;
 
       const existingIndex = continueWatching.findIndex(
-        (item: any) => item.data_id === newEntry.data_id
+        (item: { data_id: string }) => item.data_id === newEntry.data_id
       );
       if (existingIndex !== -1) {
         continueWatching[existingIndex] = newEntry;
@@ -979,6 +983,7 @@ export default function Player({
         localStorage.setItem("watchedEpisodes", JSON.stringify(watchedEpisodes));
       }
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     streamUrl,
     subtitles,
