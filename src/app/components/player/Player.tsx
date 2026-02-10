@@ -157,8 +157,8 @@ export default function Player({
     try {
       hlsInstance.detachMedia();
       hlsInstance.destroy();
-    } catch (e) {
-      console.error('Error destroying HLS:', e);
+    } catch {
+      // silently handle cleanup errors
     }
   };
 
@@ -190,7 +190,6 @@ export default function Player({
 
     // Stalled event handler
     videoListenersRef.current.stalled = () => {
-      console.log('Video stalled, attempting to recover...');
       if (stallTimeoutRef.current) {
         clearTimeout(stallTimeoutRef.current);
       }
@@ -203,7 +202,7 @@ export default function Player({
 
     // Waiting event handler
     videoListenersRef.current.waiting = () => {
-      console.log('Video waiting for data...');
+      // placeholder for future handling
     };
 
     // Playing event handler
@@ -256,76 +255,29 @@ export default function Player({
       hlsInstanceRef.current = hls;
       art.hls = hls;
 
-      // Add success event listeners for debugging
-      hls.on(Hls.Events.MANIFEST_PARSED, (_event, data) => {
-        console.log('✓ HLS Manifest parsed successfully:', {
-          levels: data.levels.length,
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          quality: data.levels.map((l: any) => `${l.height}p`),
-        });
-      });
-
-      hls.on(Hls.Events.LEVEL_LOADED, (_event, data) => {
-        console.log('✓ HLS Level loaded:', {
-          level: data.level,
-          details: data.details.live ? 'Live' : 'VOD',
-        });
-      });
-
-      hls.on(Hls.Events.FRAG_LOADED, () => {
-        // Fragment loaded successfully (only log once)
-        if (!hls.media?.hasAttribute('data-first-frag')) {
-          console.log('✓ First HLS fragment loaded successfully');
-          hls.media?.setAttribute('data-first-frag', 'true');
-        }
-      });
-
       // Handle HLS errors to prevent stuck state
       hls.on(Hls.Events.ERROR, (_event, data) => {
-        console.log('HLS Error event:', {
-          fatal: data.fatal,
-          type: data.type,
-          details: data.details,
-          reason: data.reason,
-          error: data.error,
-          response: data.response,
-          url: data.url,
-          fullData: data,
-        });
-
         if (data.fatal) {
-          console.error('Fatal HLS error detected:', {
-            type: data.type,
-            details: data.details,
-            url: data.url || url,
-          });
-
           switch (data.type) {
             case Hls.ErrorTypes.NETWORK_ERROR:
-              console.log('Network error, trying to recover...');
-              console.log('Attempting to reload stream from:', url);
-              // Try to recover by restarting the load
               setTimeout(() => {
                 if (hlsInstanceRef.current) {
                   try {
                     hls.startLoad();
-                  } catch (e) {
-                    console.error('Failed to restart load:', e);
+                  } catch {
+                    // recovery failed
                   }
                 }
               }, 1000);
               break;
             case Hls.ErrorTypes.MEDIA_ERROR:
-              console.log('Media error, trying to recover...');
               try {
                 hls.recoverMediaError();
-              } catch (e) {
-                console.error('Failed to recover from media error:', e);
+              } catch {
+                // recovery failed
               }
               break;
             default:
-              console.error('Unrecoverable HLS error, details:', data.details);
-              // Don't destroy immediately, give it a chance
               break;
           }
         }
@@ -339,8 +291,6 @@ export default function Player({
 
       // Register event listeners for native HLS playback too
       registerVideoListeners(video, {} as Hls, art);
-    } else {
-      console.log("Unsupported playback format: m3u8");
     }
   };
 
@@ -413,10 +363,7 @@ export default function Player({
     if (!streamUrl || !artRef.current) return;
 
     // Prevent concurrent initializations
-    if (isInitializingRef.current) {
-      console.log('Player initialization already in progress, skipping...');
-      return;
-    }
+    if (isInitializingRef.current) return;
     isInitializingRef.current = true;
 
     // Clean up any existing player instance first
@@ -441,15 +388,6 @@ export default function Player({
     const proxyUrl = `${proxyBase}/cors?url=${encodeURIComponent(
       streamUrl
     )}&headers=${encodeURIComponent(headers)}`;
-
-    // Debug logging
-    console.log('=== Player Initialization ===');
-    console.log('Stream URL:', streamUrl);
-    console.log('Selected Proxy:', selectedProxy);
-    console.log('Proxy URL:', proxyUrl);
-    console.log('Headers:', headers);
-    console.log('Episode ID:', episodeId);
-    console.log('============================');
 
     const isMobile = Artplayer.utils.isMobile;
 
@@ -911,8 +849,8 @@ export default function Player({
           video.pause();
           video.src = '';
           video.load();
-        } catch (e) {
-          console.error('Error resetting video:', e);
+        } catch {
+          // silently handle cleanup errors
         }
       }
 
@@ -924,8 +862,8 @@ export default function Player({
       if (art && art.destroy) {
         try {
           art.destroy(false);
-        } catch (e) {
-          console.error('Error destroying Artplayer:', e);
+        } catch {
+          // silently handle cleanup errors
         }
       }
 
