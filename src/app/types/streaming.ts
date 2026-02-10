@@ -36,6 +36,7 @@ export interface StreamData {
   tracks: StreamTrack[];
   intro?: TimeRange;
   outro?: TimeRange;
+  thumbnail?: string;
   server: string;
   referer?: string;
 }
