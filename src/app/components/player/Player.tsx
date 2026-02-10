@@ -471,7 +471,6 @@ export default function Player({
       autoOrientation: true,
       fastForward: true,
       aspectRatio: true,
-      download: false,
       moreVideoAttr: {
         crossOrigin: "anonymous",
         preload: "metadata",
@@ -493,10 +492,10 @@ export default function Player({
       subtitle: {
         style: {
           color: "#fff",
-          "font-weight": "400",
+          fontWeight: "400",
           left: "50%",
           transform: "translateX(-50%)",
-          "margin-bottom": "2rem",
+          marginBottom: "2rem",
         },
         escape: false,
       },
@@ -506,7 +505,7 @@ export default function Player({
           html: logo,
           tooltip: WEBSITE_NAME,
           style: {
-            opacity: 1,
+            opacity: "1",
             position: "absolute",
             top: "5px",
             right: "5px",
@@ -518,7 +517,7 @@ export default function Player({
           style: {
             position: "absolute",
             left: "50%",
-            top: 0,
+            top: "0",
             width: "20%",
             height: "100%",
             transform: "translateX(-50%)",
@@ -531,8 +530,8 @@ export default function Player({
           html: "",
           style: {
             position: "absolute",
-            left: 0,
-            top: 0,
+            left: "0",
+            top: "0",
             width: "40%",
             height: "100%",
           },
@@ -546,8 +545,8 @@ export default function Player({
           html: "",
           style: {
             position: "absolute",
-            right: 0,
-            top: 0,
+            right: "0",
+            top: "0",
             width: "40%",
             height: "100%",
           },
@@ -564,7 +563,7 @@ export default function Player({
             left: "25%",
             top: "50%",
             transform: "translate(50%,-50%)",
-            opacity: 0,
+            opacity: "0",
             transition: "opacity 0.5s ease-in-out",
           },
           disable: !Artplayer.utils.isMobile,
@@ -577,7 +576,7 @@ export default function Player({
             right: "25%",
             top: "50%",
             transform: "translate(50%, -50%)",
-            opacity: 0,
+            opacity: "0",
             transition: "opacity 0.5s ease-in-out",
           },
           disable: !Artplayer.utils.isMobile,
@@ -667,7 +666,6 @@ export default function Player({
       if (defaultSubtitle) {
         art.subtitle.switch(defaultSubtitle.file, {
           name: defaultSubtitle.label,
-          default: true,
         });
       }
 
