@@ -23,7 +23,7 @@ async function getGenres(): Promise<string[]> {
       const response = await res.json();
       const data: HomeData = response.data;
       if (data.genres && data.genres.length > 0) {
-        return data.genres.map((g) => g.name);
+        return data.genres.map((g) => g.name).filter(Boolean);
       }
     }
   } catch {
