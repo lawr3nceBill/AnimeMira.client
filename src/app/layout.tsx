@@ -114,7 +114,7 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
-        <Analytics />
+        <Analytics scriptSrc="/va/script.js" endpoint="/va/event" />
       </body>
     </html>
   );
