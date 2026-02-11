@@ -1,5 +1,4 @@
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/next"
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import { Metadata, Viewport } from "next";
@@ -114,7 +113,12 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
-        <Analytics scriptSrc="/va/script.js" endpoint="/va/event" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`,
+          }}
+        />
+        <script async src="/mt/script.js" data-endpoint="/mt" />
       </body>
     </html>
   );

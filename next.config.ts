@@ -7,12 +7,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/va/script.js",
-        destination: "https://va.vercel-scripts.com/v1/script.debug.js",
-      },
-      {
-        source: "/va/event/:path*",
-        destination: "https://va.vercel-scripts.com/api/vitals/:path*",
+        source: "/mt/:match*",
+        destination: "https://animemira.vercel.app/_vercel/insights/:match*",
       },
     ];
   },
