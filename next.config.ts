@@ -11,8 +11,8 @@ const nextConfig: NextConfig = {
         destination: "https://va.vercel-scripts.com/v1/script.debug.js",
       },
       {
-        source: "/va/event",
-        destination: "https://va.vercel-scripts.com/api/vitals",
+        source: "/va/event/:path*",
+        destination: "https://va.vercel-scripts.com/api/vitals/:path*",
       },
     ];
   },
