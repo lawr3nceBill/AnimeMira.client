@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import { Metadata, Viewport } from "next";
@@ -113,6 +114,7 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
