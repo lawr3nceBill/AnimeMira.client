@@ -30,12 +30,12 @@ export default function AnimeListItem({ anime }: AnimeListItemProps) {
               {anime.type}
             </span>
             {anime.episodes.sub > 0 && (
-              <span className="px-2 py-0.5 text-xs font-medium bg-blue-600/20 text-blue-400 rounded">
+              <span className="px-2 py-0.5 text-xs font-medium bg-[#b0e3af]/20 text-[#b0e3af] rounded">
                 <Captions className="w-3 h-3 inline mr-1" /> SUB {anime.episodes.sub}
               </span>
             )}
             {anime.episodes.dub > 0 && (
-              <span className="px-2 py-0.5 text-xs font-medium bg-purple-600/20 text-purple-400 rounded">
+              <span className="px-2 py-0.5 text-xs font-medium bg-[#c9b2ff]/20 text-[#c9b2ff] rounded">
                 <Mic className="w-3 h-3 inline mr-1" /> DUB {anime.episodes.dub}
               </span>
             )}
