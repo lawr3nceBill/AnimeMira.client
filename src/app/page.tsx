@@ -3,12 +3,14 @@ import Trending from "./components/homecards/Trending";
 import AnimeCard from "./components/homecards/AnimeCard";
 import TopTenSidebar from "./components/homecards/TopTenSidebar";
 import Schedule from "./components/homecards/Schedule";
+import ContinueWatching from "./components/homecards/ContinueWatching";
 import { HomeData, SectionHeaderProps } from "@/app/types";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { env } from "@/config/env";
 
 async function getHomeData(): Promise<HomeData> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/home`, {
+  const res = await fetch(`${env.apiUrl}/home`, {
     next: { revalidate: 3600 },
   });
 
@@ -59,6 +61,9 @@ export default async function Home() {
         <div className="flex gap-8">
           {/* Left Content - Main Grid Sections */}
           <div className="flex-1 min-w-0">
+            {/* Continue Watching Section */}
+            <ContinueWatching />
+
             {/* Latest Episode Section */}
             <section className="mb-10">
               <SectionHeader title="Latest Episode" href="/category/latest-episode" />

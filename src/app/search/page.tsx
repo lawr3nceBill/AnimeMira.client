@@ -2,8 +2,9 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import SearchResultsClient from "./SearchResultsClient";
 import { Loader2 } from "lucide-react";
+import { env } from "@/config/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mira.com";
+const siteUrl = env.siteUrl;
 
 interface PageProps {
   searchParams: Promise<{ q?: string; page?: string }>;

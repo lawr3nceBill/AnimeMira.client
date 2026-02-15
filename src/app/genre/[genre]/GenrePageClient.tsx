@@ -3,9 +3,11 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Loader2, Search } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 import AnimeCard from "@/app/components/homecards/AnimeCard";
+import Pagination from "@/app/components/Pagination";
 import type { GenreApiResponse, SearchAnime } from "@/app/types";
+import { env } from "@/config/env";
 
 interface GenrePageClientProps {
   genre: string;
@@ -31,7 +33,7 @@ export default function GenrePageClient({ genre }: GenrePageClientProps) {
       setIsLoading(true);
       try {
         const apiGenre = decodeURIComponent(genre).replace(/-/g, " ");
-        const url = `${process.env.NEXT_PUBLIC_API_URL}/genre/${encodeURIComponent(apiGenre)}?page=${page}`;
+        const url = `${env.apiUrl}/genre/${encodeURIComponent(apiGenre)}?page=${page}`;
         const response = await fetch(url);
         const data: GenreApiResponse = await response.json();
 
@@ -57,27 +59,6 @@ export default function GenrePageClient({ genre }: GenrePageClientProps) {
   const handlePageChange = (page: number) => {
     router.push(`/genre/${genre}?page=${page}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const getPageNumbers = () => {
-    const pages: (number | string)[] = [];
-    const maxVisible = 5;
-
-    if (totalPages <= maxVisible) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else if (currentPage <= 3) {
-      for (let i = 1; i <= 4; i++) pages.push(i);
-      pages.push("...", totalPages);
-    } else if (currentPage >= totalPages - 2) {
-      pages.push(1, "...");
-      for (let i = totalPages - 3; i <= totalPages; i++) pages.push(i);
-    } else {
-      pages.push(1, "...");
-      for (let i = currentPage - 1; i <= currentPage + 1; i++) pages.push(i);
-      pages.push("...", totalPages);
-    }
-
-    return pages;
   };
 
   return (
@@ -118,46 +99,11 @@ export default function GenrePageClient({ genre }: GenrePageClientProps) {
               ))}
             </div>
 
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex justify-center items-center gap-2 mt-10">
-                <button
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className="flex items-center justify-center w-9 h-9 bg-[#1a1a1f] text-white rounded-lg hover:bg-[#242428] transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-[#2a2a2e]"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
-                {getPageNumbers().map((page, index) =>
-                  page === "..." ? (
-                    <span key={`ellipsis-${index}`} className="px-2 text-[#666666]">
-                      ...
-                    </span>
-                  ) : (
-                    <button
-                      key={page}
-                      onClick={() => handlePageChange(page as number)}
-                      className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${
-                        currentPage === page
-                          ? "bg-[#ffbade] text-[#0d0d0f]"
-                          : "bg-[#1a1a1f] text-white hover:bg-[#242428] border border-[#2a2a2e]"
-                      }`}
-                    >
-                      {page}
-                    </button>
-                  )
-                )}
-
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className="flex items-center justify-center w-9 h-9 bg-[#1a1a1f] text-white rounded-lg hover:bg-[#242428] transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-[#2a2a2e]"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-            )}
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
           </>
         )}
 

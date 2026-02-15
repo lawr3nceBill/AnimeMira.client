@@ -2,8 +2,9 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AnimeDetailsClient from "./AnimeDetailsClient";
 import { AnimeDetails, AnimeApiResponse } from "@/app/types";
+import { env } from "@/config/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mira.com";
+const siteUrl = env.siteUrl;
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -12,7 +13,7 @@ interface PageProps {
 async function getAnimeData(id: string): Promise<AnimeDetails | null> {
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/anime/${id}`,
+      `${env.apiUrl}/anime/${id}`,
       { next: { revalidate: 3600 } }
     );
 

@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
+import { env } from "@/config/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mira.com";
+const siteUrl = env.siteUrl;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static pages
@@ -24,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     // Fetch trending/popular anime to include in sitemap
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/home`, {
+    const response = await fetch(`${env.apiUrl}/home`, {
       next: { revalidate: 86400 }, // Revalidate daily
     });
 

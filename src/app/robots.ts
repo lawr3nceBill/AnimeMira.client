@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
+import { env } from "@/config/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mira.com";
+const siteUrl = env.siteUrl;
 
 export default function robots(): MetadataRoute.Robots {
   return {

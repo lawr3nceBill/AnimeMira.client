@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Loader2, ListOrdered } from "lucide-react";
 import AnimeCard from "@/app/components/homecards/AnimeCard";
 import type { AZListApiResponse, SearchAnime } from "@/app/types";
+import { env } from "@/config/env";
 
 // ============================================
 // Constants
@@ -120,7 +121,7 @@ export default function AZListClient({ initialLetter }: AZListClientProps) {
       const apiPath = getApiPath(letter);
       // Build URL with optional page parameter
       const pageQuery = page > 1 ? `?page=${page}` : "";
-      const apiUrl = `${process.env.NEXT_PUBLIC_API_URL}${apiPath}${pageQuery}`;
+      const apiUrl = `${env.apiUrl}${apiPath}${pageQuery}`;
 
       const response = await fetch(apiUrl);
       const data: AZListApiResponse = await response.json();

@@ -2,8 +2,9 @@ import "./globals.css";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import { Metadata, Viewport } from "next";
+import { env } from "@/config/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://animemira.com";
+const siteUrl = env.siteUrl;
 
 export const viewport: Viewport = {
   width: "device-width",

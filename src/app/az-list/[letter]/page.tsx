@@ -2,8 +2,9 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
 import AZListClient from "../AZListClient";
+import { env } from "@/config/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mira.com";
+const siteUrl = env.siteUrl;
 
 // Valid letters for static generation
 const VALID_LETTERS = [

@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Play, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { env } from "@/config/env";
 
 interface ScheduleAnime {
   id: string;
@@ -64,7 +65,7 @@ export default function Schedule() {
 
   const fetchScheduleForDate = async (date: Date, index: number) => {
     const dayOfMonth = date.getDate();
-    const url = `${process.env.NEXT_PUBLIC_API_URL}/schedule?date=${dayOfMonth}`;
+    const url = `${env.apiUrl}/schedule?date=${dayOfMonth}`;
 
     setLoading(prev => new Set(prev).add(index));
 

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { HomeData } from "@/app/types";
+import { env } from "@/config/env";
 
 export const metadata: Metadata = {
   title: "Browse by Genre",
@@ -16,7 +17,7 @@ const FALLBACK_GENRES = [
 
 async function getGenres(): Promise<string[]> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/home`, {
+    const res = await fetch(`${env.apiUrl}/home`, {
       next: { revalidate: 3600 },
     });
     if (res.ok) {

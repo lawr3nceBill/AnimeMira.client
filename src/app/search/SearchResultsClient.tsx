@@ -3,9 +3,11 @@
 import { useEffect, useState, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Search, Loader2 } from "lucide-react";
+import { Search, Loader2 } from "lucide-react";
 import AnimeCard from "@/app/components/homecards/AnimeCard";
+import Pagination from "@/app/components/Pagination";
 import type { SearchApiResponse, SearchAnime } from "@/app/types";
+import { env } from "@/config/env";
 
 export default function SearchResultsClient() {
   const searchParams = useSearchParams();
@@ -24,7 +26,7 @@ export default function SearchResultsClient() {
 
       setIsLoading(true);
       try {
-        const apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/search?keyword=${encodeURIComponent(
+        const apiUrl = `${env.apiUrl}/search?keyword=${encodeURIComponent(
           query
         )}&page=${page}`;
 
@@ -55,41 +57,6 @@ export default function SearchResultsClient() {
   const handlePageChange = (page: number) => {
     router.push(`/search?q=${encodeURIComponent(query || "")}&page=${page}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const getPageNumbers = () => {
-    const pages: (number | string)[] = [];
-    const maxVisible = 5;
-
-    if (totalPages <= maxVisible) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-    } else {
-      if (currentPage <= 3) {
-        for (let i = 1; i <= 4; i++) {
-          pages.push(i);
-        }
-        pages.push("...");
-        pages.push(totalPages);
-      } else if (currentPage >= totalPages - 2) {
-        pages.push(1);
-        pages.push("...");
-        for (let i = totalPages - 3; i <= totalPages; i++) {
-          pages.push(i);
-        }
-      } else {
-        pages.push(1);
-        pages.push("...");
-        for (let i = currentPage - 1; i <= currentPage + 1; i++) {
-          pages.push(i);
-        }
-        pages.push("...");
-        pages.push(totalPages);
-      }
-    }
-
-    return pages;
   };
 
   if (!query) {
@@ -141,52 +108,11 @@ export default function SearchResultsClient() {
               ))}
             </div>
 
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex justify-center items-center gap-2 mt-10">
-                {/* Previous Button */}
-                <button
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className="flex items-center justify-center w-9 h-9 bg-[#1a1a1f] text-white rounded-lg hover:bg-[#242428] transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-[#2a2a2e]"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
-                {/* Page Numbers */}
-                {getPageNumbers().map((page, index) =>
-                  page === "..." ? (
-                    <span
-                      key={`ellipsis-${index}`}
-                      className="px-2 text-[#666666]"
-                    >
-                      ...
-                    </span>
-                  ) : (
-                    <button
-                      key={page}
-                      onClick={() => handlePageChange(page as number)}
-                      className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${
-                        currentPage === page
-                          ? "bg-[#ffbade] text-[#0d0d0f]"
-                          : "bg-[#1a1a1f] text-white hover:bg-[#242428] border border-[#2a2a2e]"
-                      }`}
-                    >
-                      {page}
-                    </button>
-                  )
-                )}
-
-                {/* Next Button */}
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className="flex items-center justify-center w-9 h-9 bg-[#1a1a1f] text-white rounded-lg hover:bg-[#242428] transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-[#2a2a2e]"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-            )}
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
           </>
         )}
 

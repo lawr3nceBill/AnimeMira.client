@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Anime } from "../../types/anime";
 import { Captions, Mic } from "lucide-react";
 
@@ -8,10 +9,13 @@ export default function AnimeListCard({ anime }: { anime: Anime }) {
       <div className="flex items-center gap-3 p-2.5 bg-[#1a1a1f] rounded-lg hover:bg-[#242428] transition-colors">
         {/* Poster */}
         <div className="w-12 h-16 rounded overflow-hidden shrink-0">
-          <img
+          <Image
             src={anime.poster}
             alt={anime.title}
+            width={48}
+            height={64}
             className="w-full h-full object-cover"
+            unoptimized
           />
         </div>
 
