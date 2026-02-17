@@ -23,10 +23,10 @@ export default function WatchControls({
   onServerChange,
 }: WatchControlsProps) {
   return (
-    <div className="mt-4 bg-[#1a1a1f] p-4 rounded-lg">
+    <div className="mt-4 bg-[#2b2a3e] p-4 rounded-lg">
       <div className="flex flex-wrap items-center gap-4">
         {/* Sub/Dub Toggle */}
-        <div className="flex bg-[#0d0d0f] rounded-lg p-1">
+        <div className="flex bg-[#201f31] rounded-lg p-1">
           <button
             onClick={() => onTypeChange("sub")}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -43,7 +43,7 @@ export default function WatchControls({
               onClick={() => onTypeChange("dub")}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 type === "dub"
-                  ? "bg-[#c9b2ff]/20 text-[#c9b2ff]"
+                  ? "bg-[#B9E7FF]/20 text-[#B9E7FF]"
                   : "text-[#aaaaaa] hover:text-white"
               }`}
             >
@@ -55,7 +55,7 @@ export default function WatchControls({
 
         {/* Server Select */}
         <div className="flex items-center gap-2">
-          <Server className="w-4 h-4 text-[#666666]" />
+          <Server className="w-4 h-4 text-white/30" />
           <div className="flex flex-wrap gap-1">
             {SERVERS.map((s) => {
               const currentServers = availableServers?.[type] || [];
@@ -69,10 +69,10 @@ export default function WatchControls({
                   disabled={!isAvailable && availableServers !== null}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                     server === s.value
-                      ? "bg-[#ffbade] text-[#0d0d0f]"
+                      ? "bg-[#ffbade] text-[#201f31]"
                       : isAvailable || availableServers === null
-                      ? "bg-[#0d0d0f] text-[#aaaaaa] hover:text-white hover:bg-[#242428]"
-                      : "bg-[#0d0d0f] text-[#444444] cursor-not-allowed opacity-50"
+                      ? "bg-[#201f31] text-[#aaaaaa] hover:text-white hover:bg-[#403f59]"
+                      : "bg-[#201f31] text-[#444444] cursor-not-allowed opacity-50"
                   }`}
                   title={
                     !isAvailable && availableServers !== null

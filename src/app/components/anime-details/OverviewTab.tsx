@@ -1,10 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import AnimeCard from "../homecards/AnimeCard";
 import CharacterSection from "../CharacterSection";
-import AnimeInfoSidebar from "./AnimeInfoSidebar";
 import type { AnimeDetails } from "@/app/types";
 
 interface OverviewTabProps {
@@ -16,72 +14,72 @@ export default function OverviewTab({ animeData, animeId }: OverviewTabProps) {
   const router = useRouter();
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      {/* Main Content */}
-      <div className="lg:col-span-2 space-y-8">
-        {/* Synopsis */}
+    <div className="space-y-12">
+      {/* Synopsis
+      <section>
+        <h2 className="text-[22px] font-semibold text-[#ffbade] mb-4">Synopsis</h2>
+        <p className="text-[#aaaaaa] leading-relaxed text-[13px] font-light">
+          {animeData.synopsis}
+        </p>
+      </section> */}
+
+      {/* More Seasons */}
+      {animeData.moreSeasons && animeData.moreSeasons.length > 1 && (
         <section>
-          <h2 className="text-lg font-semibold text-white mb-4">Synopsis</h2>
-          <p className="text-[#aaaaaa] leading-relaxed">{animeData.synopsis}</p>
-        </section>
-
-        {/* Characters & Voice Actors */}
-        <CharacterSection animeId={animeId} />
-
-        {/* More Seasons */}
-        {animeData.moreSeasons && animeData.moreSeasons.length > 1 && (
-          <div>
-            <h3 className="text-lg font-semibold text-white mb-3">
-              More Seasons
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {animeData.moreSeasons.map((season) => (
-                <button
-                  key={season.id}
-                  onClick={() =>
-                    router.push(`/anime/${season.id}/watch?ep=1&type=sub`)
-                  }
-                  className={`relative overflow-hidden w-[180px] h-[80px] px-4 py-3 rounded-lg text-sm font-medium transition-all flex items-center justify-center ${
-                    season.isActive
-                      ? "ring-2 ring-[#ffbade]"
-                      : "hover:ring-2 hover:ring-[#ffbade]/50"
-                  }`}
-                  title={season.title}
-                >
-                  {season.poster && (
-                    <Image
-                      src={season.poster}
-                      alt={season.title}
-                      fill
-                      className="object-cover blur-sm brightness-50"
-                    />
-                  )}
-                  <span className="relative z-10 text-white text-center line-clamp-2">
-                    {season.alternativeTitle || season.title}
-                  </span>
-                </button>
-              ))}
-            </div>
+          <h2 className="text-[22px] font-semibold text-[#ffbade] mb-4">
+            More Seasons
+          </h2>
+          <div className="flex flex-wrap gap-2.5">
+            {animeData.moreSeasons.map((season) => (
+              <button
+                key={season.id}
+                onClick={() =>
+                  router.push(`/anime/${season.id}`)
+                }
+                className={`relative overflow-hidden h-[60px] rounded-lg text-xs font-semibold transition-all flex items-center justify-center ${
+                  season.isActive
+                    ? "border border-[#ffbade]"
+                    : "bg-white/10 hover:border hover:border-[#ffbade]/50"
+                }`}
+                style={{ width: "calc(16.66% - 0.75rem)", minWidth: "120px" }}
+                title={season.title}
+              >
+                {season.poster && (
+                  <div
+                    className="absolute inset-[-10px] bg-cover bg-center opacity-30"
+                    style={{
+                      backgroundImage: `url(${season.poster})`,
+                      filter: "blur(3px)",
+                    }}
+                  />
+                )}
+                <span className={`relative z-10 text-center line-clamp-2 px-2.5 ${
+                  season.isActive ? "text-[#ffbade]" : "text-white"
+                }`}>
+                  {season.alternativeTitle || season.title}
+                </span>
+              </button>
+            ))}
           </div>
-        )}
+        </section>
+      )}
 
-        {/* Most Popular */}
-        {animeData.mostPopular && animeData.mostPopular.length > 0 && (
-          <section>
-            <h2 className="text-lg font-semibold text-white mb-4">
-              Most Popular
-            </h2>
-            <div className="grid grid-cols-2 truncate sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {animeData.mostPopular.slice(0, 5).map((anime) => (
-                <AnimeCard key={anime.id} anime={anime} />
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
+      {/* Characters & Voice Actors */}
+      <CharacterSection animeId={animeId} />
 
-      {/* Sidebar */}
-      <AnimeInfoSidebar animeData={animeData} />
+      {/* Recommended for you */}
+      {animeData.mostPopular && animeData.mostPopular.length > 0 && (
+        <section>
+          <h2 className="text-[22px] font-semibold text-[#ffbade] mb-4">
+            Recommended for you
+          </h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+            {animeData.mostPopular.slice(0, 12).map((anime) => (
+              <AnimeCard key={anime.id} anime={anime} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

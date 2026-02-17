@@ -50,7 +50,7 @@ export default function ContinueWatching() {
   return (
     <section className="mb-10">
       <div className="flex items-center gap-4 mb-5">
-        <h2 className="text-lg font-semibold text-white">Continue Watching</h2>
+        <h2 className="text-[22px] font-semibold text-[#ffbade]">Continue Watching</h2>
       </div>
       <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
         {entries.map((entry) => (
@@ -59,7 +59,7 @@ export default function ContinueWatching() {
             href={`/anime/${entry.data_id}/watch?ep=${entry.episodeNum}`}
             className="group block shrink-0 w-[160px] sm:w-[180px]"
           >
-            <div className="relative bg-[#1a1a1f] rounded-lg overflow-hidden">
+            <div className="relative bg-[#2b2a3e] rounded-lg overflow-hidden">
               {/* Poster */}
               <div className="relative aspect-[2/3] w-full overflow-hidden">
                 <Image
@@ -73,7 +73,7 @@ export default function ContinueWatching() {
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <div className="w-12 h-12 rounded-full bg-[#ffbade] flex items-center justify-center">
-                    <Play className="w-5 h-5 text-[#0d0d0f] fill-current ml-0.5" />
+                    <Play className="w-5 h-5 text-[#201f31] fill-current ml-0.5" />
                   </div>
                 </div>
 
@@ -84,18 +84,18 @@ export default function ContinueWatching() {
                     e.stopPropagation();
                     if (entry.data_id) removeEntry(entry.data_id);
                   }}
-                  className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#0d0d0f]/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/80 z-10"
+                  className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#201f31]/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/80 z-10"
                 >
                   <X className="w-3.5 h-3.5 text-white" />
                 </button>
 
                 {/* Episode badge */}
-                <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#ffbade] text-[#0d0d0f] text-xs font-medium rounded">
+                <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#ffbade] text-[#201f31] text-xs font-medium rounded">
                   EP {entry.episodeNum}
                 </div>
 
                 {/* Left at time */}
-                <div className="absolute bottom-2 left-2 px-2 py-1 bg-[#0d0d0f]/80 rounded text-xs text-white">
+                <div className="absolute bottom-2 left-2 px-2 py-1 bg-[#201f31]/80 rounded text-xs text-white">
                   {formatTime(entry.leftAt)}
                 </div>
               </div>

@@ -65,8 +65,8 @@ export default function CategoryPageClient({ category }: CategoryPageClientProps
 
   if (!categoryInfo) {
     return (
-      <div className="min-h-screen bg-[#0d0d0f]">
-        <main className="max-w-[1400px] mx-auto px-4 py-8">
+      <div className="min-h-screen bg-[#201f31]">
+        <main className="max-w-[1800px] mx-auto px-4 py-8">
           <div className="text-center py-20">
             <Search className="w-16 h-16 text-[#333] mx-auto mb-4" />
             <h2 className="text-xl font-semibold text-white mb-2">
@@ -77,7 +77,7 @@ export default function CategoryPageClient({ category }: CategoryPageClientProps
             </p>
             <Link
               href="/"
-              className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#0d0d0f] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
+              className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#201f31] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
             >
               Go home
             </Link>
@@ -88,8 +88,8 @@ export default function CategoryPageClient({ category }: CategoryPageClientProps
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0d0f]">
-      <main className="max-w-[1400px] mx-auto px-4 py-8">
+    <div className="min-h-screen bg-[#201f31]">
+      <main className="max-w-[1800px] mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-2 text-sm text-[#aaaaaa] mb-2">
@@ -143,7 +143,7 @@ export default function CategoryPageClient({ category }: CategoryPageClientProps
             </p>
             <Link
               href="/"
-              className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#0d0d0f] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
+              className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#201f31] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
             >
               Go home
             </Link>

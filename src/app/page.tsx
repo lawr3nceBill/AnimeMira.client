@@ -25,7 +25,7 @@ async function getHomeData(): Promise<HomeData> {
 function SectionHeader({ title, href }: SectionHeaderProps) {
   return (
     <div className="flex items-center gap-4 mb-5">
-      <h2 className="text-lg font-semibold text-white">{title}</h2>
+      <h2 className="text-[22px] font-semibold text-[#ffbade]">{title}</h2>
       {href && (
         <Link
           href={href}
@@ -43,7 +43,7 @@ export default async function Home() {
   const data = await getHomeData();
 
   return (
-    <div className="min-h-screen bg-[#0d0d0f]">
+    <div className="min-h-screen bg-[#201f31]">
       {/* Spotlight Carousel */}
       <SpotlightCarousel spotlight={data.spotlight} />
 
@@ -57,7 +57,7 @@ export default async function Home() {
       />
 
       {/* Main Content Area */}
-      <main className="max-w-[1400px] mx-auto px-4 py-8">
+      <main className="max-w-[1800px] mx-auto px-4 py-8">
         <div className="flex gap-8">
           {/* Left Content - Main Grid Sections */}
           <div className="flex-1 min-w-0">
@@ -92,7 +92,7 @@ export default async function Home() {
 
           {/* Right Sidebar - Top 10 */}
           <div className="hidden xl:block w-[300px] shrink-0">
-            <div className="sticky top-20">
+            <div className="sticky top-[86px]">
               <TopTenSidebar topTen={data.topTen} />
             </div>
           </div>

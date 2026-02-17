@@ -30,7 +30,7 @@ export default function CharacterModal({ loading, detail, onClose }: CharacterMo
       aria-label={detail ? `${detail.name} details` : "Character details"}
     >
       <div
-        className="bg-[#1a1a1f] rounded-xl max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-[#2a2a2e]"
+        className="bg-[#2b2a3e] rounded-xl max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-white/[0.08]"
         onClick={(e) => e.stopPropagation()}
       >
         {loading ? (
@@ -40,7 +40,7 @@ export default function CharacterModal({ loading, detail, onClose }: CharacterMo
         ) : (
           detail && (
             <>
-              <div className="sticky top-0 bg-[#1a1a1f] p-4 border-b border-[#2a2a2e] flex items-center justify-between z-10">
+              <div className="sticky top-0 bg-[#2b2a3e] p-4 border-b border-white/[0.08] flex items-center justify-between z-10">
                 <h3 className="text-lg font-semibold text-white">
                   {detail.name}
                 </h3>
@@ -89,7 +89,7 @@ export default function CharacterModal({ loading, detail, onClose }: CharacterMo
                           key={anime.id}
                           href={`/anime/${anime.id}`}
                           onClick={onClose}
-                          className="bg-[#242428] rounded-lg overflow-hidden hover:ring-1 hover:ring-[#ffbade]/50 transition-all"
+                          className="bg-[#403f59] rounded-lg overflow-hidden hover:ring-1 hover:ring-[#ffbade]/50 transition-all"
                         >
                           <div className="relative aspect-[2/3]">
                             <Image

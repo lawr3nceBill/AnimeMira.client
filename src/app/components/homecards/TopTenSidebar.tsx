@@ -31,19 +31,19 @@ export default function TopTenSidebar({ topTen }: TopTenSidebarProps) {
   const currentList = topAnime[activeTab];
 
   return (
-    <div className="bg-[#1a1a1f] rounded-lg p-4">
+    <div className="rounded-lg p-4">
       {/* Header */}
-      <h3 className="text-lg font-semibold text-white mb-4">Top 10</h3>
+      <h3 className="text-[22px] font-semibold text-[#ffbade] mb-4">Top 10</h3>
 
       {/* Tabs */}
-      <div className="flex gap-1 mb-4 bg-[#0d0d0f] rounded-lg p-1">
+      <div className="flex gap-1 mb-4 bg-[#201f31] rounded-lg p-1">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${
               activeTab === tab.key
-                ? "bg-[#ffbade] text-[#0d0d0f]"
+                ? "bg-[#ffbade] text-[#201f31]"
                 : "text-[#aaaaaa] hover:text-white"
             }`}
           >
@@ -56,11 +56,11 @@ export default function TopTenSidebar({ topTen }: TopTenSidebarProps) {
       <div className="space-y-2">
           {currentList.map((anime, index) => (
             <Link key={anime.id} href={`/anime/${anime.id}`} className="group">
-              <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#242428] transition-colors">
+              <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#403f59] transition-colors">
                 {/* Rank */}
                 <span
                   className={`text-lg font-bold w-6 text-center ${
-                    index < 3 ? "text-[#ffbade]" : "text-[#666666]"
+                    index < 3 ? "text-[#ffbade]" : "text-white/30"
                   }`}
                 >
                   {String(index + 1).padStart(2, "0")}
@@ -91,8 +91,8 @@ export default function TopTenSidebar({ topTen }: TopTenSidebarProps) {
                     )}
                     {anime.episodes?.dub != null && anime.episodes.dub > 0 && (
                       <div className="flex items-center gap-1 text-xs">
-                        <Mic className="w-3 h-3 text-[#c9b2ff]" />
-                        <span className="text-[#c9b2ff]">{anime.episodes.dub}</span>
+                        <Mic className="w-3 h-3 text-[#B9E7FF]" />
+                        <span className="text-[#B9E7FF]">{anime.episodes.dub}</span>
                       </div>
                     )}
                   </div>

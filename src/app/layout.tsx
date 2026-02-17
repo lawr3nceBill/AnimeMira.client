@@ -2,7 +2,15 @@ import "./globals.css";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
 import { env } from "@/config/env";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-poppins",
+});
 
 const siteUrl = env.siteUrl;
 
@@ -10,7 +18,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0d0d0f",
+  themeColor: "#201f31",
 };
 
 export const metadata: Metadata = {
@@ -86,7 +94,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={poppins.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -110,9 +118,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-gray-900">
+      <body className="bg-[#201f31]">
         <Header />
-        <main>{children}</main>
+        <main className="pt-[70px]">{children}</main>
         <Footer />
         <script
           dangerouslySetInnerHTML={{

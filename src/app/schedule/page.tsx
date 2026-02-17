@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function SchedulePage() {
   return (
-    <div className="min-h-screen bg-[#0d0d0f]">
-      <main className="max-w-[1400px] mx-auto px-4 py-8">
+    <div className="min-h-screen bg-[#201f31]">
+      <main className="max-w-[1800px] mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white">Estimated Schedule</h1>
           <p className="text-sm text-[#aaaaaa] mt-1">

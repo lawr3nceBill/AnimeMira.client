@@ -30,7 +30,7 @@ export default function ActorModal({ loading, detail, onClose }: ActorModalProps
       aria-label={detail ? `${detail.name} details` : "Actor details"}
     >
       <div
-        className="bg-[#1a1a1f] rounded-xl max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-[#2a2a2e]"
+        className="bg-[#2b2a3e] rounded-xl max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-white/[0.08]"
         onClick={(e) => e.stopPropagation()}
       >
         {loading ? (
@@ -40,7 +40,7 @@ export default function ActorModal({ loading, detail, onClose }: ActorModalProps
         ) : (
           detail && (
             <>
-              <div className="sticky top-0 bg-[#1a1a1f] p-4 border-b border-[#2a2a2e] flex items-center justify-between z-10">
+              <div className="sticky top-0 bg-[#2b2a3e] p-4 border-b border-white/[0.08] flex items-center justify-between z-10">
                 <h3 className="text-lg font-semibold text-white">
                   {detail.name}
                 </h3>
@@ -89,7 +89,7 @@ export default function ActorModal({ loading, detail, onClose }: ActorModalProps
                           key={`${role.anime.id}-${role.character.id}`}
                           href={`/anime/${role.anime.id}`}
                           onClick={onClose}
-                          className="bg-[#242428] rounded-lg overflow-hidden hover:ring-1 hover:ring-[#ffbade]/50 transition-all"
+                          className="bg-[#403f59] rounded-lg overflow-hidden hover:ring-1 hover:ring-[#ffbade]/50 transition-all"
                         >
                           <div className="relative aspect-[2/3]">
                             <Image
@@ -107,7 +107,7 @@ export default function ActorModal({ loading, detail, onClose }: ActorModalProps
                             <p className="text-[#aaaaaa] text-xs truncate">
                               as {role.character.name}
                             </p>
-                            <p className="text-[#666666] text-xs">
+                            <p className="text-white/30 text-xs">
                               {role.anime.typeAndYear}
                             </p>
                           </div>

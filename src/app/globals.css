@@ -1,29 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d0d0f;
+  --background: #201f31;
   --foreground: #ffffff;
-  --card-bg: #1a1a1f;
-  --card-hover: #242428;
-  --border-color: #2a2a2e;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-hover: #403f59;
+  --border-color: rgba(255, 255, 255, 0.075);
   --accent-primary: #ffbade;
   --accent-green: #b0e3af;
-  --accent-purple: #c9b2ff;
+  --accent-dub: #B9E7FF;
   --text-secondary: #aaaaaa;
-  --text-muted: #666666;
+  --text-muted: rgba(255, 255, 255, 0.3);
+  --btn-secondary: #3a3951;
+  --btn-secondary-hover: #403f59;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-poppins, 'Poppins'), Arial, sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
 }
 
 /* Scrollbar styling */
@@ -37,12 +44,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* Hide scrollbar for carousels */
@@ -70,4 +77,20 @@ body {
   padding: 2px 6px;
   border-radius: 3px;
   font-weight: 500;
+}
+
+/* Fade-in animation for dropdowns */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
 }

@@ -162,8 +162,8 @@ export default function AZListClient({ initialLetter }: AZListClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0d0f]">
-      <main className="max-w-[1400px] mx-auto px-4 py-8">
+    <div className="min-h-screen bg-[#201f31]">
+      <main className="max-w-[1800px] mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-white flex items-center gap-3">
@@ -184,8 +184,8 @@ export default function AZListClient({ initialLetter }: AZListClientProps) {
                 onClick={() => handleLetterClick(letter)}
                 className={`min-w-[40px] h-10 px-3 rounded-lg text-sm font-medium transition-colors ${
                   activeLetter === letter
-                    ? "bg-[#ffbade] text-[#0d0d0f]"
-                    : "bg-[#1a1a1f] text-white hover:bg-[#242428] border border-[#2a2a2e]"
+                    ? "bg-[#ffbade] text-[#201f31]"
+                    : "bg-[#2b2a3e] text-white hover:bg-[#403f59] border border-white/[0.08]"
                 }`}
               >
                 {letter}
@@ -231,14 +231,14 @@ export default function AZListClient({ initialLetter }: AZListClientProps) {
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="flex items-center justify-center w-9 h-9 bg-[#1a1a1f] text-white rounded-lg hover:bg-[#242428] transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-[#2a2a2e]"
+                  className="flex items-center justify-center w-9 h-9 bg-[#2b2a3e] text-white rounded-lg hover:bg-[#403f59] transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-white/[0.08]"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
 
                 {getPageNumbers(currentPage, totalPages).map((page, index) =>
                   page === "..." ? (
-                    <span key={`ellipsis-${index}`} className="px-2 text-[#666666]">
+                    <span key={`ellipsis-${index}`} className="px-2 text-white/30">
                       ...
                     </span>
                   ) : (
@@ -247,8 +247,8 @@ export default function AZListClient({ initialLetter }: AZListClientProps) {
                       onClick={() => handlePageChange(page)}
                       className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${
                         currentPage === page
-                          ? "bg-[#ffbade] text-[#0d0d0f]"
-                          : "bg-[#1a1a1f] text-white hover:bg-[#242428] border border-[#2a2a2e]"
+                          ? "bg-[#ffbade] text-[#201f31]"
+                          : "bg-[#2b2a3e] text-white hover:bg-[#403f59] border border-white/[0.08]"
                       }`}
                     >
                       {page}
@@ -259,7 +259,7 @@ export default function AZListClient({ initialLetter }: AZListClientProps) {
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className="flex items-center justify-center w-9 h-9 bg-[#1a1a1f] text-white rounded-lg hover:bg-[#242428] transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-[#2a2a2e]"
+                  className="flex items-center justify-center w-9 h-9 bg-[#2b2a3e] text-white rounded-lg hover:bg-[#403f59] transition-colors disabled:opacity-40 disabled:cursor-not-allowed border border-white/[0.08]"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -280,7 +280,7 @@ export default function AZListClient({ initialLetter }: AZListClientProps) {
             </p>
             <Link
               href="/az-list"
-              className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#0d0d0f] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
+              className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#201f31] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
             >
               View all anime
             </Link>

@@ -13,7 +13,7 @@ export default function WatchAnimeInfo({ animeInfo, animeId }: WatchAnimeInfoPro
   const router = useRouter();
 
   return (
-    <div className="bg-[#1a1a1f] rounded-lg p-4 sticky top-20">
+    <div className="bg-[#2b2a3e] rounded-lg p-4 sticky top-20">
       {/* Poster */}
       <div className="relative aspect-[2/3] rounded-lg overflow-hidden mb-4">
         <Image
@@ -38,10 +38,10 @@ export default function WatchAnimeInfo({ animeInfo, animeId }: WatchAnimeInfoPro
             MAL {animeInfo.MAL_score}
           </span>
         )}
-        <span className="px-1.5 py-1 bg-[#0d0d0f] text-[#aaaaaa] rounded text-xs">
+        <span className="px-1.5 py-1 bg-[#201f31] text-[#aaaaaa] rounded text-xs">
           {animeInfo.type}
         </span>
-        <span className="px-1.5 py-1 bg-[#0d0d0f] text-[#aaaaaa] rounded text-xs">
+        <span className="px-1.5 py-1 bg-[#201f31] text-[#aaaaaa] rounded text-xs">
           {animeInfo.status}
         </span>
       </div>
@@ -61,7 +61,7 @@ export default function WatchAnimeInfo({ animeInfo, animeId }: WatchAnimeInfoPro
           {animeInfo.genres.slice(0, 4).map((genre) => (
             <span
               key={genre}
-              className="px-1.5 py-0.5 bg-[#2a2a2e] text-[#888888] text-xs rounded"
+              className="px-1.5 py-0.5 bg-[white/[0.08]] text-[#888888] text-xs rounded"
             >
               {genre}
             </span>

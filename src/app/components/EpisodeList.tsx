@@ -10,7 +10,6 @@ interface EpisodeListProps {
   currentEpisode?: number;
   type?: "sub" | "dub";
   onEpisodeSelect: (episodeNumber: number) => void;
-  maxHeight?: string;
 }
 
 const COMPACT_THRESHOLD = 50;
@@ -21,7 +20,6 @@ export default function EpisodeList({
   animeId,
   currentEpisode,
   onEpisodeSelect,
-  maxHeight = "500px",
 }: EpisodeListProps) {
   const totalEpisodes = episodes.length;
   const isCompactMode = totalEpisodes > COMPACT_THRESHOLD;
@@ -114,7 +112,7 @@ export default function EpisodeList({
 
   if (totalEpisodes === 0) {
     return (
-      <div className="text-center py-8 text-[#666666] text-sm">
+      <div className="text-center py-8 text-white/30 text-sm">
         Loading episodes...
       </div>
     );
@@ -135,13 +133,13 @@ export default function EpisodeList({
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={handleSearchKeyDown}
               placeholder={`Search 1-${totalEpisodes}...`}
-              className="w-full bg-[#0d0d0f] border border-[#2a2a2e] rounded-lg px-3 py-2 text-sm text-white placeholder-[#666666] focus:outline-none focus:border-[#ffbade] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              className="w-full bg-[#201f31] border border-white/[0.08] rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#ffbade] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
           <button
             onClick={handleSearch}
             disabled={!searchQuery || parseInt(searchQuery) < 1 || parseInt(searchQuery) > totalEpisodes}
-            className="px-3 py-2 bg-[#ffbade] hover:bg-[#ffa8ce] disabled:bg-[#2a2a2e] disabled:cursor-not-allowed text-[#0d0d0f] disabled:text-[#666666] rounded-lg transition-colors"
+            className="px-3 py-2 bg-[#ffbade] hover:bg-[#ffa8ce] disabled:bg-white/[0.08] disabled:cursor-not-allowed text-[#201f31] disabled:text-white/30 rounded-lg transition-colors"
             title="Go to episode"
           >
             <Search className="w-4 h-4" />
@@ -153,7 +151,7 @@ export default function EpisodeList({
           <select
             value={selectedRange}
             onChange={(e) => setSelectedRange(e.target.value)}
-            className="w-full bg-[#0d0d0f] border border-[#2a2a2e] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ffbade] cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3d%22http%3a%2f%2fwww.w3.org%2f2000%2fsvg%22%20width%3d%2224%22%20height%3d%2224%22%20viewBox%3d%220%200%2024%2024%22%20fill%3d%22none%22%20stroke%3d%22%23888888%22%20stroke-width%3d%222%22%20stroke-linecap%3d%22round%22%20stroke-linejoin%3d%22round%22%3e%3cpolyline%20points%3d%226%209%2012%2015%2018%209%22%3e%3c%2fpolyline%3e%3c%2fsvg%3e')] bg-[length:16px] bg-[right_12px_center] bg-no-repeat"
+            className="w-full bg-[#201f31] border border-white/[0.08] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ffbade] cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3d%22http%3a%2f%2fwww.w3.org%2f2000%2fsvg%22%20width%3d%2224%22%20height%3d%2224%22%20viewBox%3d%220%200%2024%2024%22%20fill%3d%22none%22%20stroke%3d%22%23888888%22%20stroke-width%3d%222%22%20stroke-linecap%3d%22round%22%20stroke-linejoin%3d%22round%22%3e%3cpolyline%20points%3d%226%209%2012%2015%2018%209%22%3e%3c%2fpolyline%3e%3c%2fsvg%3e')] bg-[length:16px] bg-[right_12px_center] bg-no-repeat"
           >
             {ranges.map((range) => (
               <option key={range.label} value={range.label}>
@@ -166,11 +164,9 @@ export default function EpisodeList({
         {/* Episode Grid */}
         <div
           ref={episodeListRef}
-          className="overflow-y-auto scrollbar-hide"
-          style={{ maxHeight }}
         >
           {/* compact grid 1-100 */}
-          <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-6 xl:grid-cols-8 gap-1.5">
+          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-5 xl:grid-cols-5 gap-2">
             {filteredEpisodes.map((ep) => {
               const isCurrent = ep.episodeNumber === currentEpisode;
               const isWatched = watchedEpisodes.has(ep.episodeNumber);
@@ -183,8 +179,8 @@ export default function EpisodeList({
                     isCurrent
                       ? "bg-[#ffbade]/20 text-[#ffbade] border border-[#ffbade]/50"
                       : isWatched
-                        ? "bg-[#ffbade]/8 text-[#ffbade]/70 border border-[#ffbade]/20 hover:text-white hover:bg-[#242428] hover:border-[#ffbade]/50"
-                        : "bg-[#0d0d0f] text-[#888888] hover:text-white hover:bg-[#242428] border border-[#2a2a2e] hover:border-[#ffbade]/50"
+                        ? "bg-[#ffbade]/8 text-[#ffbade]/70 border border-[#ffbade]/20 hover:text-white hover:bg-[#403f59] hover:border-[#ffbade]/50"
+                        : "bg-[#201f31] text-[#888888] hover:text-white hover:bg-[#403f59] border border-white/[0.08] hover:border-[#ffbade]/50"
                   } ${ep.isFiller ? "border-l-2 border-l-orange-500" : ""}`}
                   title={ep.title ? `Ep ${ep.episodeNumber}: ${ep.title}${ep.isFiller ? " (Filler)" : ""}${isWatched ? " (Watched)" : ""}` : `Episode ${ep.episodeNumber}${ep.isFiller ? " (Filler)" : ""}${isWatched ? " (Watched)" : ""}`}
                 >
@@ -213,13 +209,13 @@ export default function EpisodeList({
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={handleSearchKeyDown}
               placeholder={`Jump to episode...`}
-              className="w-full bg-[#0d0d0f] border border-[#2a2a2e] rounded-lg px-3 py-2 text-sm text-white placeholder-[#666666] focus:outline-none focus:border-[#ffbade] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              className="w-full bg-[#201f31] border border-white/[0.08] rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#ffbade] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
           <button
             onClick={handleSearch}
             disabled={!searchQuery || parseInt(searchQuery) < 1 || parseInt(searchQuery) > totalEpisodes}
-            className="px-3 py-2 bg-[#ffbade] hover:bg-[#ffa8ce] disabled:bg-[#2a2a2e] disabled:cursor-not-allowed text-[#0d0d0f] disabled:text-[#666666] rounded-lg transition-colors"
+            className="px-3 py-2 bg-[#ffbade] hover:bg-[#ffa8ce] disabled:bg-white/[0.08] disabled:cursor-not-allowed text-[#201f31] disabled:text-white/30 rounded-lg transition-colors"
             title="Go to episode"
           >
             <Search className="w-4 h-4" />
@@ -230,10 +226,8 @@ export default function EpisodeList({
       {/* Episode List */}
       <div
         ref={episodeListRef}
-        className="space-y-1 overflow-y-auto scrollbar-hide"
-        style={{ maxHeight }}
       >
-        {episodes.map((ep) => {
+        {episodes.map((ep, index) => {
           const isCurrent = ep.episodeNumber === currentEpisode;
           const isWatched = watchedEpisodes.has(ep.episodeNumber);
           return (
@@ -241,29 +235,33 @@ export default function EpisodeList({
               key={ep.id}
               ref={isCurrent ? currentEpisodeRef : null}
               onClick={() => onEpisodeSelect(ep.episodeNumber)}
-              className={`w-full text-left group rounded-md transition-all px-3 py-2 ${
+              className={`w-full text-left group transition-all relative ${
                 isCurrent
-                  ? "bg-[#ffbade]/10 border border-[#ffbade]/30"
+                  ? "bg-[#2b2a42]"
                   : isWatched
-                    ? "bg-[#ffbade]/5 border border-[#ffbade]/15 hover:bg-[#1a1a1f] hover:border-[#2a2a2e]"
-                    : "bg-[#0d0d0f] hover:bg-[#1a1a1f] border border-transparent hover:border-[#2a2a2e]"
+                    ? "bg-[#ffbade]/5 hover:bg-[#2b2a42]"
+                    : index % 2 === 0 ? "hover:bg-[#2b2a42]" : "bg-white/[0.03] hover:bg-[#2b2a42]"
               } ${ep.isFiller ? "border-l-2 border-l-orange-500" : ""}`}
             >
-              <div className="flex items-center gap-3">
+              {/* Active indicator bar */}
+              {isCurrent && (
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#ffbade]" />
+              )}
+              <div className="flex items-center py-3 px-3">
                 {/* Episode Number */}
                 <span
                   className={`shrink-0 w-8 text-center font-semibold text-sm ${
-                    isCurrent ? "text-[#ffbade]" : isWatched ? "text-[#ffbade]/60" : "text-[#666666] group-hover:text-[#888888]"
+                    isCurrent ? "text-[#ffbade]" : isWatched ? "text-[#ffbade]/60" : "text-[#bbb] group-hover:text-[#ccc]"
                   }`}
                 >
                   {ep.episodeNumber}
                 </span>
 
                 {/* Episode Title */}
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 px-3">
                   <p
-                    className={`text-sm truncate ${
-                      isCurrent ? "text-[#ffbade] font-medium" : isWatched ? "text-[#ffbade]/50" : "text-[#aaaaaa] group-hover:text-white"
+                    className={`text-sm truncate leading-relaxed ${
+                      isCurrent ? "text-[#ffbade] font-medium" : isWatched ? "text-[#ffbade]/50" : "text-[#ccc] group-hover:text-white"
                     }`}
                   >
                     {ep.title || `Episode ${ep.episodeNumber}`}
@@ -286,13 +284,13 @@ export default function EpisodeList({
 
                 {/* Play Icon - only on hover or current */}
                 <div
-                  className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-all ${
+                  className={`shrink-0 w-5 h-5 rounded-full flex items-center justify-center transition-all ml-2 ${
                     isCurrent
-                      ? "bg-[#ffbade] text-[#0d0d0f]"
-                      : "opacity-0 group-hover:opacity-100 bg-[#2a2a2e] text-[#aaaaaa]"
+                      ? "bg-white text-[#201f31]"
+                      : "opacity-0 group-hover:opacity-100 bg-white text-[#201f31]"
                   }`}
                 >
-                  <Play className="w-3 h-3 fill-current" />
+                  <Play className="w-2.5 h-2.5 fill-current" />
                 </div>
               </div>
             </button>

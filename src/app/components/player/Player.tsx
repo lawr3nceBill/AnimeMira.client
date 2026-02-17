@@ -248,7 +248,7 @@ export default function Player({
           name: WEBSITE_NAME,
           html: logo,
           tooltip: WEBSITE_NAME,
-          style: { opacity: "1", position: "absolute", top: "5px", right: "5px", transition: "opacity 0.5s ease-out" },
+          style: { opacity: "1", position: "absolute", top: "20px", left: "18px", transition: "opacity 0.5s ease-out" },
         },
         {
           html: "",
@@ -377,9 +377,9 @@ export default function Player({
       art.layers.add({
         name: "skip-button",
         html: `<button class="skip-intro-button" style="
-          display: none; position: absolute; bottom: 80px; right: 20px;
-          background: rgba(255, 186, 222, 0.9); color: #0d0d0f; border: none;
-          padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 600;
+          display: none; position: absolute; bottom: 85px; right: 10px;
+          background: transparent; color: #fff; border: 2px solid #fff;
+          padding: 5px 10px; border-radius: 5px; font-size: 1.15rem; font-weight: 500;
           cursor: pointer; z-index: 100; transition: all 0.2s ease;
         ">Skip Intro</button>`,
         click: function () {

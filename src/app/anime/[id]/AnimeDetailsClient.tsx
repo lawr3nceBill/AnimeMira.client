@@ -27,12 +27,12 @@ export default function AnimeDetailsClient({
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
 
   return (
-    <div className="min-h-screen bg-[#0d0d0f]">
+    <div className="min-h-screen bg-[#201f31]">
       <HeroSection animeData={animeData} animeId={animeId} />
 
       {/* Tabs Navigation */}
-      <div className="sticky top-16 z-20 bg-[#0d0d0f] border-b border-[#2a2a2e]">
-        <div className="max-w-[1400px] mx-auto px-4">
+      <div className="sticky top-[70px] z-20 bg-[#201f31] border-b border-white/[0.08]">
+        <div className="max-w-[1800px] mx-auto px-4">
           <nav className="flex gap-1">
             {TABS.map((tab) => (
               <button
@@ -57,7 +57,7 @@ export default function AnimeDetailsClient({
       </div>
 
       {/* Tab Content */}
-      <div className="max-w-[1400px] mx-auto px-4 py-8">
+      <div className="max-w-[1800px] mx-auto px-4 py-8">
         {activeTab === "overview" && (
           <OverviewTab animeData={animeData} animeId={animeId} />
         )}

@@ -1,115 +1,76 @@
-/* Artplayer Custom Styles */
+/* Artplayer Custom Styles - Anipaca-inspired UI */
 
-/* Override default colors to match theme */
+/* Container */
 .artplayer-video-player {
-  --art-theme: #ffbade;
-  --art-control-bg-opacity: 0.8;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --art-theme: #ff545c;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: 100%;
 }
 
-/* Progress bar highlight color - white theme for all screens */
-.artplayer-video-player .art-control-progress-inner {
-  background: rgba(255, 255, 255, 0.2) !important;
-  position: relative !important;
+/* Controls bar - 75% opacity like Anipaca */
+.art-controls {
+  opacity: 75% !important;
 }
 
-.artplayer-video-player .art-control-progress .art-control-progress-inner .art-progress-loaded {
-  background: rgba(255, 255, 255, 0.4) !important;
-  position: relative !important;
-  z-index: 1 !important;
+/* ── Icon sizes (22px base) ── */
+.art-icon {
+  width: 22px !important;
+  height: 22px !important;
+  font-size: 22px !important;
 }
 
-.artplayer-video-player .art-control-progress .art-control-progress-inner .art-progress-played {
-  background: #ffffff !important;
-  z-index: 2 !important;
-  position: relative !important;
+.art-icon svg {
+  width: 22px !important;
+  height: 22px !important;
 }
 
-.artplayer-video-player .art-control-progress .art-control-progress-inner .art-progress-highlight {
-  background: #ffffff !important;
+.art-controls .art-control svg {
+  width: 22px !important;
+  height: 22px !important;
+  max-width: 22px !important;
+  max-height: 22px !important;
 }
 
-.artplayer-video-player .art-control-progress .art-control-progress-inner .art-progress-tip {
-  background: #ffffff !important;
-  color: #0d0d0f !important;
+/* Center play state icon */
+.art-state .art-icon svg {
+  width: 48px !important;
+  height: 48px !important;
 }
 
-/* Hover indicator - white */
-.artplayer-video-player .art-control-progress .art-control-progress-inner .art-progress-indicator {
-  background: #ffffff !important;
-  z-index: 25 !important;
-  position: absolute !important;
-}
-
-/* Ensure progress bar background is darker to make white stand out */
-.artplayer-video-player .art-control-progress {
-  background: rgba(255, 255, 255, 0.1) !important;
-}
-
-/* Desktop specific - make sure it's visible */
-@media (min-width: 769px) {
-  .artplayer-video-player .art-control-progress {
-    height: 4px !important;
-  }
-
-  .artplayer-video-player .art-control-progress-inner {
-    height: 4px !important;
-  }
-
-  .artplayer-video-player .art-progress-indicator {
-    width: 14px !important;
-    height: 14px !important;
-    position: absolute !important;
-  }
-}
-
-/* Increase progress bar touch target on mobile */
+/* ── Progress bar - Anipaca style ── */
 .art-control-progress {
   cursor: pointer;
   padding: 5px 0 !important;
 }
 
-/* Make progress indicator more visible */
 .art-progress-indicator {
-  width: 12px !important;
-  height: 12px !important;
+  width: 16px !important;
+  height: 16px !important;
   position: absolute !important;
+  z-index: 25 !important;
 }
 
-/* Progress bar tooltip styling */
+/* Progress bar tooltip */
 .artplayer-video-player .art-control-progress .art-control-progress-inner .art-progress-tip {
-  background: #ffffff !important;
-  color: #0d0d0f !important;
   border-radius: 4px !important;
   padding: 2px 6px !important;
   font-weight: 600 !important;
 }
 
-/* Volume slider - transparent */
+/* ── Volume panel ── */
 .art-volume-panel {
   padding-bottom: 20px !important;
 }
 
-.art-volume-panel .art-volume-inner .art-volume-val {
-  background: rgba(255, 255, 255, 0.3) !important;
+/* ── Settings panel ── */
+.art-settings {
+  margin-bottom: 20px !important;
 }
 
-.art-volume-panel .art-volume-inner .art-volume-slider {
-  background: rgba(255, 255, 255, 0.5) !important;
-}
-
-/* Hide volume indicator overlay at top of player */
-.art-volume-panel .art-volume-number,
-.art-notice-inner[data-notice="volume"],
-.art-video-player .art-volume-indicator {
-  display: none !important;
-}
-
-/* Settings panel */
 .art-setting-panel {
   background: rgba(13, 13, 15, 0.95) !important;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 186, 222, 0.2);
   margin-bottom: 10px !important;
   padding: 0 !important;
   height: auto !important;
@@ -117,7 +78,6 @@
   overflow-y: auto !important;
 }
 
-/* Remove extra spacing in settings panel */
 .art-setting-panel .art-setting-body {
   padding: 0 !important;
   margin: 0 !important;
@@ -129,14 +89,13 @@
 }
 
 .art-setting-item:hover {
-  background: rgba(255, 186, 222, 0.2) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
 }
 
 .art-setting-item.art-current {
-  color: #ffbade !important;
+  color: #ff545c !important;
 }
 
-/* Fix selector panel spacing */
 .art-setting-panel .art-selector-list {
   padding: 0 !important;
   margin: 0 !important;
@@ -147,7 +106,6 @@
   margin: 0 !important;
 }
 
-/* Override any inline styles causing extra space */
 .art-setting-panel[style] {
   padding-bottom: 0 !important;
 }
@@ -157,60 +115,41 @@
   margin-bottom: 0 !important;
 }
 
-/* Context menu */
-.art-contextmenus {
-  background: rgba(13, 13, 15, 0.95) !important;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 186, 222, 0.2);
+/* Quality icon in settings */
+.art-setting-item[data-name="hls-quality"] .art-setting-item-left-icon svg {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
 }
 
-.art-contextmenu:hover {
-  background: rgba(255, 186, 222, 0.2) !important;
+/* Quality selector check */
+.art-setting-item .art-icon-check {
+  color: #ff545c !important;
 }
 
-/* Loading icon */
+/* ── Loading icon ── */
 .art-loading {
-  color: #ffbade !important;
+  color: #ff545c !important;
 }
 
-/* Notice - hide all notifications */
+/* ── Hide notices ── */
 .art-notice {
   display: none !important;
 }
 
-/* Hide specific notification types */
 .art-notice-inner,
 .art-notice .art-icon,
 .art-video-player .art-notice-list {
   display: none !important;
 }
 
-/* Control buttons hover */
+/* ── Control buttons hover ── */
 .art-control .art-icon:hover {
-  color: #ffbade !important;
+  color: #ff545c !important;
 }
 
-/* Icon sizes - medium size for better visibility */
-.art-icon {
-  width: 18px !important;
-  height: 18px !important;
-  font-size: 18px !important;
-}
-
-.art-icon svg {
-  width: 18px !important;
-  height: 18px !important;
-}
-
-/* Custom control buttons - match other icon sizes */
-.art-controls .art-control svg {
-  width: 18px !important;
-  height: 18px !important;
-  max-width: 18px !important;
-  max-height: 18px !important;
-}
-
-/* Ensure fullscreen button is always visible */
+/* Ensure fullscreen button visible */
 .art-control-fullscreen,
 .art-control[data-name="fullscreen"] {
   display: flex !important;
@@ -224,80 +163,13 @@
   display: none !important;
 }
 
-/* Skip intro/outro button styling */
-.skip-intro-button {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
-}
-
-.skip-intro-button:hover {
-  background: rgba(255, 186, 222, 1) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-}
-
-.skip-intro-button:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-/* Mobile adjustments for skip button */
-@media (max-width: 768px) {
-  .skip-intro-button {
-    bottom: 70px !important;
-    right: 15px !important;
-    padding: 8px 16px !important;
-    font-size: 13px !important;
-  }
-}
-
-@media (max-width: 370px) {
-  .skip-intro-button {
-    bottom: 65px !important;
-    right: 10px !important;
-    padding: 6px 14px !important;
-    font-size: 12px !important;
-  }
-}
-
-/* Show upload subtitle button on desktop */
-@media (min-width: 769px) {
-  .artplayer-video-player .art-control[data-name="upload-subtitle"] {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-  }
-}
-
-/* Hide upload subtitle button and PIP on mobile */
-@media (max-width: 768px) {
-  /* Hide upload subtitle control button - correct selector */
-  .artplayer-video-player .art-control[data-name="upload-subtitle"],
-  .artplayer-video-player .art-control-upload-subtitle,
-  .art-control-uploadSub,
-  .art-control[data-name="uploadSub"],
-  .art-setting-item[data-name="uploadSub"],
-  .art-setting-item[data-name="Upload Subtitle"],
-  .art-setting-item[data-name="upload-subtitle"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
-  /* Hide PIP button on mobile */
-  .art-control-pip,
-  .art-control[data-name="pip"] {
-    display: none !important;
-  }
-}
-
-/* Subtitle styling */
+/* ── Subtitle styling ── */
 .art-subtitle {
+  gap: 0 !important;
+  font-size: 24px;
+  line-height: 1.2 !important;
+  padding: 0 !important;
   padding-inline: 0px !important;
-  gap: 2px !important;
   margin-bottom: 1rem !important;
   text-shadow:
     2px 2px 4px rgba(0, 0, 0, 0.9),
@@ -307,6 +179,8 @@
 }
 
 .art-subtitle-line {
+  margin: 0 !important;
+  padding: 0 !important;
   min-width: fit-content;
   background-color: rgba(0, 0, 0, 0.479) !important;
   padding-inline: 3px !important;
@@ -321,25 +195,105 @@
   white-space: inherit !important;
 }
 
-/* Mobile subtitle positioning - adjust for controls */
-@media (max-width: 768px) {
-  .art-subtitle {
-    margin-bottom: 3.5rem !important;
-  }
+/* ── Chapter / Intro-Outro markers ── */
+.art-chapters {
+  gap: 0px !important;
 }
 
-/* Chapter text labels */
-.chapter-label {
+.art-chapter {
+  position: relative;
+  height: 100% !important;
+}
+
+.art-chapter-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+.art-chapter[data-title="Intro"] {
+  background-color: #fdd253;
+  height: 3px !important;
+}
+
+.art-chapter[data-title="Outro"] {
+  background-color: #fdd253;
+  height: 3px !important;
+}
+
+/* ── Skip intro/outro button ── */
+.skip-intro-button {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* Thumbnail preview */
+.skip-intro-button:hover {
+  opacity: 0.85;
+}
+
+/* ── Time display ── */
+.art-control-time {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── Context menu ── */
+.art-contextmenus {
+  background: rgba(13, 13, 15, 0.95) !important;
+  backdrop-filter: blur(10px);
+}
+
+.art-contextmenu:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ── Thumbnail preview ── */
 .art-video-thumbnail {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-/* Mobile adjustments */
+/* ── Hide default video controls ── */
+.artplayer-video-player video::-webkit-media-controls {
+  display: none !important;
+}
+
+.artplayer-video-player video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+/* ── Desktop (769px+) ── */
+@media (min-width: 769px) {
+  .art-control-progress {
+    height: 4px !important;
+  }
+
+  .art-control-progress-inner {
+    height: 4px !important;
+  }
+
+  .art-progress-indicator {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+
+/* Show upload subtitle on desktop */
+@media (min-width: 769px) {
+  .artplayer-video-player .art-control[data-name="upload-subtitle"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* ── Mobile (768px and below) ── */
 @media (max-width: 768px) {
+  .art-subtitle {
+    margin-bottom: 3.5rem !important;
+  }
+
   .art-bottom {
     padding: 8px 12px !important;
   }
@@ -349,36 +303,15 @@
     min-width: 40px !important;
   }
 
-  .art-icon {
-    width: 20px !important;
-    height: 20px !important;
-    font-size: 20px !important;
-  }
-
-  .art-icon svg {
-    width: 20px !important;
-    height: 20px !important;
-  }
-
-  .art-controls .art-control svg {
-    width: 20px !important;
-    height: 20px !important;
-    max-width: 20px !important;
-    max-height: 20px !important;
-  }
-
-  /* Ensure controls don't wrap */
   .art-controls {
     flex-wrap: nowrap !important;
   }
 
-  /* Make sure control buttons have adequate touch targets */
   .art-controls-right .art-control,
   .art-controls-left .art-control {
     padding: 0 6px !important;
   }
 
-  /* Adjust progress bar for better mobile interaction */
   .art-control-progress {
     height: 6px !important;
   }
@@ -387,7 +320,6 @@
     height: 6px !important;
   }
 
-  /* Ensure fullscreen button is visible and properly sized on mobile */
   .art-control-fullscreen,
   .art-control[data-name="fullscreen"] {
     min-width: 40px !important;
@@ -395,75 +327,50 @@
     align-items: center !important;
     justify-content: center !important;
   }
-}
 
-/* Hide default video controls when Artplayer is active */
-.artplayer-video-player video::-webkit-media-controls {
-  display: none !important;
-}
-
-.artplayer-video-player video::-webkit-media-controls-enclosure {
-  display: none !important;
-}
-
-/* Quality selector styling */
-.art-setting-item .art-icon-check {
-  color: #ffbade !important;
-}
-
-/* PIP styling */
-.art-video-player[data-pip="true"] {
-  border: 2px solid #ffbade;
-}
-
-/* Time display */
-.art-control-time {
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-/* Mobile time display - smaller and more compact */
-@media (max-width: 768px) {
   .art-control-time {
     font-size: 11px !important;
   }
-}
 
-@media (max-width: 370px) {
-  .art-control-time {
-    font-size: 10px !important;
+  .skip-intro-button {
+    bottom: 70px !important;
+    right: 15px !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+  }
+
+  /* Hide upload subtitle & PIP on mobile */
+  .artplayer-video-player .art-control[data-name="upload-subtitle"],
+  .artplayer-video-player .art-control-upload-subtitle,
+  .art-control-uploadSub,
+  .art-control[data-name="uploadSub"],
+  .art-setting-item[data-name="uploadSub"],
+  .art-setting-item[data-name="Upload Subtitle"],
+  .art-setting-item[data-name="upload-subtitle"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .art-control-pip,
+  .art-control[data-name="pip"] {
+    display: none !important;
   }
 }
 
-/* Fullscreen adjustments */
-.art-fullscreen .art-bottom {
-  padding: 15px 20px !important;
+/* ── Small mobile (400px and below) - hide forward/rewind buttons ── */
+@media screen and (max-width: 400px) and (max-height: 920px) {
+  .art-control.art-control-fast-forward {
+    display: none !important;
+  }
+
+  .art-control.art-control-rewind {
+    display: none !important;
+  }
 }
 
-.art-fullscreen .art-control {
-  height: 50px !important;
-}
-
-.art-fullscreen .art-icon {
-  width: 22px !important;
-  height: 22px !important;
-  font-size: 22px !important;
-}
-
-.art-fullscreen .art-icon svg {
-  width: 22px !important;
-  height: 22px !important;
-}
-
-.art-fullscreen .art-controls .art-control svg {
-  width: 22px !important;
-  height: 22px !important;
-  max-width: 22px !important;
-  max-height: 22px !important;
-}
-
-/* Extra small screens - 370px and below */
+/* ── Extra small screens (370px and below) ── */
 @media screen and (max-width: 370px) {
   .art-bottom {
     padding: 6px 8px !important;
@@ -490,18 +397,18 @@
 
   .art-controls-right .art-control svg,
   .art-controls-left .art-control svg {
-    width: 18px !important;
-    height: 18px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
 
   .art-icon {
-    width: 18px !important;
-    height: 18px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
 
   .art-icon svg {
-    width: 18px !important;
-    height: 18px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
 
   .art-state .art-icon svg {
@@ -509,34 +416,70 @@
     height: 50px !important;
   }
 
-  /* Reduce gap between controls on very small screens */
   .art-controls-left,
   .art-controls-right {
     gap: 2px !important;
   }
+
+  .art-control-time {
+    font-size: 10px !important;
+  }
+
+  .skip-intro-button {
+    bottom: 65px !important;
+    right: 10px !important;
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+  }
 }
 
-/* Ultra small screens - 350px and below */
+/* ── Ultra small screens (350px and below) ── */
 @media screen and (max-width: 350px) {
   .art-controls-right .art-control svg,
   .art-controls-left .art-control svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 20px !important;
+    height: 20px !important;
   }
 
   .art-icon {
-    width: 16px !important;
-    height: 16px !important;
+    width: 20px !important;
+    height: 20px !important;
   }
 
   .art-icon svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 20px !important;
+    height: 20px !important;
   }
 
-  /* Further reduce padding on ultra small screens */
   .art-controls-left .art-control,
   .art-controls-right .art-control {
     padding: 0 3px !important;
   }
+}
+
+/* ── Fullscreen adjustments ── */
+.art-fullscreen .art-bottom {
+  padding: 15px 20px !important;
+}
+
+.art-fullscreen .art-control {
+  height: 50px !important;
+}
+
+.art-fullscreen .art-icon {
+  width: 22px !important;
+  height: 22px !important;
+  font-size: 22px !important;
+}
+
+.art-fullscreen .art-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.art-fullscreen .art-controls .art-control svg {
+  width: 22px !important;
+  height: 22px !important;
+  max-width: 22px !important;
+  max-height: 22px !important;
 }

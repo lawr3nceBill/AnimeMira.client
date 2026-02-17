@@ -77,8 +77,8 @@ export default function SpotlightCarousel({ spotlight }: SpotlightCarouselProps)
 
   if (totalSlides === 0) {
     return (
-      <div className="w-full h-[400px] md:h-[500px] bg-[#0d0d0f] flex items-center justify-center">
-        <p className="text-[#666666]">No anime available</p>
+      <div className="w-full h-[500px] md:h-[600px] bg-[#201f31] flex items-center justify-center -mt-[70px] pt-[70px]">
+        <p className="text-white/30">No anime available</p>
       </div>
     );
   }
@@ -87,112 +87,110 @@ export default function SpotlightCarousel({ spotlight }: SpotlightCarouselProps)
 
   return (
     <div
-      className="relative w-full h-[400px] md:h-[500px] overflow-hidden group"
+      className="relative w-full h-[500px] md:h-[600px] overflow-hidden group -mt-[70px]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
       {/* Background Image */}
       <div
-        className="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out scale-105"
+        className="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out"
         style={{
           backgroundImage: `url(${currentAnime.poster})`,
+          backgroundPosition: "center 20%",
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0f] via-[#0d0d0f]/80 to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0f] via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#201f31] via-[#201f31]/70 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#201f31] via-[#201f31]/30 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#201f31]/60 via-transparent to-transparent"></div>
       </div>
 
-      {/* Content */}
-      <div className="relative h-full max-w-[1400px] mx-auto px-4 flex items-center">
-        <div className="max-w-xl space-y-4">
-          {/* Rank & Type */}
-          <div className="flex items-center gap-3">
-            <span className="text-[#ffbade] text-sm font-medium">
-              #{currentAnime.rank} Spotlight
-            </span>
-            <span className="px-2 py-0.5 bg-[#1a1a1f] text-[#aaaaaa] text-xs rounded">
-              {currentAnime.type}
-            </span>
-            {currentAnime.quality && (
-              <span className="px-2 py-0.5 bg-[#ffbade] text-[#0d0d0f] text-xs font-medium rounded">
-                {currentAnime.quality}
-              </span>
-            )}
-          </div>
+      {/* Content - positioned at bottom */}
+      <div className="relative h-full max-w-[1800px] mx-auto px-4 flex items-end pb-16">
+        <div className="max-w-[640px] space-y-4">
+          {/* Rank */}
+          <span className="text-[#ffbade] text-lg font-normal">
+            #{currentAnime.rank} Spotlight
+          </span>
 
           {/* Title */}
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-[3rem] font-bold text-white leading-[1.3] line-clamp-2">
             {currentAnime.title}
           </h1>
 
-          {/* Meta Info */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-[#aaaaaa]">
-            {currentAnime.aired && <span>{currentAnime.aired}</span>}
+          {/* Meta detail row */}
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <span className="px-2.5 py-1 bg-white/[0.08] text-[#aaaaaa] text-xs rounded">
+              {currentAnime.type}
+            </span>
+            {currentAnime.quality && (
+              <span className="px-2.5 py-1 bg-[#ffbade] text-[#111] text-xs font-semibold rounded">
+                {currentAnime.quality}
+              </span>
+            )}
             {currentAnime.duration && (
+              <span className="text-[#aaaaaa]">{currentAnime.duration}</span>
+            )}
+            {currentAnime.aired && (
               <>
-                <span className="w-1 h-1 rounded-full bg-[#666666]"></span>
-                <span>{currentAnime.duration}</span>
+                <span className="w-1 h-1 rounded-full bg-white/20"></span>
+                <span className="text-[#aaaaaa]">{currentAnime.aired}</span>
               </>
             )}
-          </div>
-
-          {/* Episodes Info */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#b0e3af]/20 rounded">
-              <Captions className="w-3.5 h-3.5 text-[#b0e3af]" />
-              <span className="text-[#b0e3af] text-sm font-medium">
-                {currentAnime.episodes.sub}
-              </span>
-            </div>
-            {currentAnime.episodes.dub != null && currentAnime.episodes.dub > 0 && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#c9b2ff]/20 rounded">
-                <Mic className="w-3.5 h-3.5 text-[#c9b2ff]" />
-                <span className="text-[#c9b2ff] text-sm font-medium">
-                  {currentAnime.episodes.dub}
-                </span>
+            {/* Sub/Dub ticks */}
+            <div className="flex items-center gap-0 ml-1">
+              <div className="flex items-center gap-1 px-1.5 py-0.5 bg-[#b0e3af] text-[#111] text-[11px] font-semibold rounded-l">
+                <Captions className="w-3 h-3" />
+                <span>{currentAnime.episodes.sub}</span>
               </div>
-            )}
+              {currentAnime.episodes.dub != null && currentAnime.episodes.dub > 0 && (
+                <div className="flex items-center gap-1 px-1.5 py-0.5 bg-[#B9E7FF] text-[#111] text-[11px] font-semibold rounded-r">
+                  <Mic className="w-3 h-3" />
+                  <span>{currentAnime.episodes.dub}</span>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Synopsis */}
-          <p className="text-[#aaaaaa] text-sm md:text-base line-clamp-3 leading-relaxed">
+          <p className="text-white/60 text-[0.95em] font-light leading-[1.6] line-clamp-3">
             {currentAnime.synopsis}
           </p>
 
-          {/* Buttons */}
+          {/* Buttons - pill shaped */}
           <div className="flex items-center gap-3 pt-2">
             <Link href={`/anime/${currentAnime.id}`}>
-              <button className="flex items-center gap-2 px-6 py-3 bg-[#ffbade] hover:bg-[#ffa8ce] text-[#0d0d0f] font-semibold rounded-lg transition-colors">
-                <Play className="w-5 h-5 fill-current" />
+              <button className="flex items-center gap-2 px-7 py-3 bg-[#ffbade] hover:bg-[#ffa8ce] text-[#111] font-medium rounded-full transition-colors">
+                <Play className="w-4 h-4 fill-current" />
                 Watch Now
               </button>
             </Link>
             <Link href={`/anime/${currentAnime.id}`}>
-              <button className="px-6 py-3 bg-[#1a1a1f] hover:bg-[#242428] text-white font-medium rounded-lg border border-[#2a2a2e] transition-colors">
-                Details
+              <button className="px-7 py-3 bg-[#3a3951] hover:bg-[#403f59] text-white font-medium rounded-full transition-colors">
+                Detail
               </button>
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Navigation Arrows */}
-      <button
-        onClick={() => changeSlide(-1)}
-        className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-[#1a1a1f]/80 hover:bg-[#1a1a1f] text-white rounded-full opacity-0 group-hover:opacity-100 transition-all border border-[#2a2a2e]"
-        aria-label="Previous slide"
-      >
-        <ChevronLeft className="w-5 h-5" />
-      </button>
-
-      <button
-        onClick={() => changeSlide(1)}
-        className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-[#1a1a1f]/80 hover:bg-[#1a1a1f] text-white rounded-full opacity-0 group-hover:opacity-100 transition-all border border-[#2a2a2e]"
-        aria-label="Next slide"
-      >
-        <ChevronRight className="w-5 h-5" />
-      </button>
+      {/* Navigation Arrows - stacked vertically at bottom-right */}
+      <div className="absolute bottom-5 right-5 z-10 flex flex-col gap-1.5">
+        <button
+          onClick={() => changeSlide(1)}
+          className="w-10 h-10 flex items-center justify-center bg-white/10 hover:bg-[#ffbade] text-white hover:text-[#111] rounded-md transition-colors"
+          aria-label="Next slide"
+        >
+          <ChevronRight className="w-[18px] h-[18px]" />
+        </button>
+        <button
+          onClick={() => changeSlide(-1)}
+          className="w-10 h-10 flex items-center justify-center bg-white/10 hover:bg-[#ffbade] text-white hover:text-[#111] rounded-md transition-colors"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft className="w-[18px] h-[18px]" />
+        </button>
+      </div>
 
       {/* Progress Indicators */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5">

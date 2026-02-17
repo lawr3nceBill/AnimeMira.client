@@ -124,7 +124,7 @@ function generateEpisodeJsonLd(
 
 function LoadingFallback() {
   return (
-    <div className="min-h-screen bg-[#0d0d0f] flex items-center justify-center">
+    <div className="min-h-screen bg-[#201f31] flex items-center justify-center">
       <div className="text-center">
         <Loader2 className="w-10 h-10 animate-spin text-[#ffbade] mx-auto mb-4" />
         <p className="text-[#aaaaaa]">Loading episode...</p>

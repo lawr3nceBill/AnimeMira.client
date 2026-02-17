@@ -61,14 +61,14 @@ export default function SearchResultsClient() {
 
   if (!query) {
     return (
-      <div className="min-h-screen bg-[#0d0d0f] flex items-center justify-center">
+      <div className="min-h-screen bg-[#201f31] flex items-center justify-center">
         <div className="text-center">
           <Search className="w-16 h-16 text-[#333] mx-auto mb-4" />
           <h1 className="text-xl text-white mb-2">No search query provided</h1>
           <p className="text-[#aaaaaa] mb-6">Enter a search term to find anime</p>
           <Link
             href="/"
-            className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#0d0d0f] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
+            className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#201f31] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
           >
             Go back home
           </Link>
@@ -78,8 +78,8 @@ export default function SearchResultsClient() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0d0f]">
-      <main className="max-w-[1400px] mx-auto px-4 py-8">
+    <div className="min-h-screen bg-[#201f31]">
+      <main className="max-w-[1800px] mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-lg font-semibold text-white mb-1">
@@ -128,7 +128,7 @@ export default function SearchResultsClient() {
             </p>
             <Link
               href="/"
-              className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#0d0d0f] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
+              className="inline-block px-6 py-2.5 bg-[#ffbade] text-[#201f31] font-medium rounded-lg hover:bg-[#ffa8ce] transition-colors"
             >
               Go back home
             </Link>

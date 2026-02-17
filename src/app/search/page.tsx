@@ -53,7 +53,7 @@ export async function generateMetadata({
 
 function LoadingFallback() {
   return (
-    <div className="min-h-screen bg-[#0d0d0f] flex items-center justify-center">
+    <div className="min-h-screen bg-[#201f31] flex items-center justify-center">
       <Loader2 className="w-10 h-10 animate-spin text-[#ffbade]" />
     </div>
   );

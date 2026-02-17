@@ -33,8 +33,8 @@ export default function Trending({
   }
 
   return (
-    <div className="w-full bg-[#0d0d0f] py-8">
-      <div className="max-w-[1400px] mx-auto px-4">
+    <div className="w-full bg-[#201f31] py-8">
+      <div className="max-w-[1800px] mx-auto px-4">
         <TrendingCarousel trendingAnime={trendingAnime} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">

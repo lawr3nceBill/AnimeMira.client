@@ -19,8 +19,8 @@ export default function RelatedTab({ animeData }: RelatedTabProps) {
 
   return (
     <div className="text-center py-16">
-      <Users className="w-12 h-12 text-[#2a2a2e] mx-auto mb-4" />
-      <p className="text-[#666666]">No related anime found.</p>
+      <Users className="w-12 h-12 text-white/[0.08] mx-auto mb-4" />
+      <p className="text-white/30">No related anime found.</p>
     </div>
   );
 }

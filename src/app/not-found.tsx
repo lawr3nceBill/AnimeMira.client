@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#0d0d0f] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#201f31] flex items-center justify-center px-4">
       <div className="text-center">
         <h1 className="text-8xl font-bold text-[#ffbade] mb-4">404</h1>
         <h2 className="text-2xl font-semibold text-white mb-4">
@@ -25,13 +25,13 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/"
-            className="px-6 py-3 bg-[#ffbade] hover:bg-[#ffa8ce] text-[#0d0d0f] font-semibold rounded-lg transition-colors"
+            className="px-7 py-3 bg-[#ffbade] hover:bg-[#ffa8ce] text-[#111] font-medium rounded-full transition-colors"
           >
             Go Home
           </Link>
           <Link
             href="/search"
-            className="px-6 py-3 bg-[#1a1a1f] hover:bg-[#242428] text-white font-medium rounded-lg border border-[#2a2a2e] transition-colors"
+            className="px-7 py-3 bg-[#3a3951] hover:bg-[#403f59] text-white font-medium rounded-full transition-colors"
           >
             Search Anime
           </Link>

@@ -34,14 +34,14 @@ export default function EpisodesTab({ animeData, animeId }: EpisodesTabProps) {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold text-white">Episodes</h2>
+        <h2 className="text-[22px] font-semibold text-[#ffbade]">Episodes</h2>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setSelectedType("sub")}
             className={`flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
               selectedType === "sub"
                 ? "bg-[#b0e3af]/20 text-[#b0e3af]"
-                : "bg-[#1a1a1f] text-[#aaaaaa] hover:text-white"
+                : "bg-[#2b2a3e] text-[#aaaaaa] hover:text-white"
             }`}
           >
             <Captions className="w-4 h-4" />
@@ -52,8 +52,8 @@ export default function EpisodesTab({ animeData, animeId }: EpisodesTabProps) {
               onClick={() => setSelectedType("dub")}
               className={`flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                 selectedType === "dub"
-                  ? "bg-[#c9b2ff]/20 text-[#c9b2ff]"
-                  : "bg-[#1a1a1f] text-[#aaaaaa] hover:text-white"
+                  ? "bg-[#B9E7FF]/20 text-[#B9E7FF]"
+                  : "bg-[#2b2a3e] text-[#aaaaaa] hover:text-white"
               }`}
             >
               <Mic className="w-4 h-4" />
@@ -67,7 +67,6 @@ export default function EpisodesTab({ animeData, animeId }: EpisodesTabProps) {
         animeId={animeId}
         type={selectedType}
         onEpisodeSelect={handleEpisodeSelect}
-        maxHeight="600px"
       />
     </div>
   );

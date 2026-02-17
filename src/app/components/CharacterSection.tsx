@@ -80,7 +80,7 @@ export default function CharacterSection({ animeId }: CharacterSectionProps) {
   if (loading) {
     return (
       <section>
-        <h2 className="text-lg font-semibold text-white mb-4">
+        <h2 className="text-[22px] font-semibold text-[#ffbade] mb-4">
           Characters & Voice Actors
         </h2>
         <div className="flex items-center justify-center py-12">
@@ -96,7 +96,7 @@ export default function CharacterSection({ animeId }: CharacterSectionProps) {
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-white mb-4">
+      <h2 className="text-[22px] font-semibold text-[#ffbade] mb-4">
         Characters & Voice Actors
       </h2>
 
@@ -104,18 +104,18 @@ export default function CharacterSection({ animeId }: CharacterSectionProps) {
         {displayed.map((character) => (
           <div
             key={character.id}
-            className="bg-[#1a1a1f] rounded-lg overflow-hidden flex items-center justify-between border border-[#2a2a2e]"
+            className="bg-[#2b2a3e] rounded-lg overflow-hidden flex items-center justify-between border border-white/[0.08]"
           >
             <button
               onClick={() => handleCharacterClick(character.id)}
-              className="flex items-center gap-3 p-3 hover:bg-[#242428] transition-colors flex-1 min-w-0"
+              className="flex items-center gap-3 p-3 hover:bg-[#403f59] transition-colors flex-1 min-w-0"
             >
               <Image
                 src={character.imageUrl}
                 alt={character.name}
                 width={56}
                 height={56}
-                className="w-14 h-14 rounded-full object-cover shrink-0 border-2 border-[#2a2a2e]"
+                className="w-14 h-14 rounded-full object-cover shrink-0 border-2 border-white/[0.08]"
                 unoptimized
               />
               <div className="text-left min-w-0">
@@ -129,7 +129,7 @@ export default function CharacterSection({ animeId }: CharacterSectionProps) {
             {character.voiceActors.length > 0 && (
               <button
                 onClick={() => handleActorClick(character.voiceActors[0].id)}
-                className="flex items-center gap-3 p-3 hover:bg-[#242428] transition-colors min-w-0"
+                className="flex items-center gap-3 p-3 hover:bg-[#403f59] transition-colors min-w-0"
               >
                 <div className="text-right min-w-0">
                   <p className="text-white text-sm font-medium truncate">
@@ -144,7 +144,7 @@ export default function CharacterSection({ animeId }: CharacterSectionProps) {
                   alt={character.voiceActors[0].name}
                   width={56}
                   height={56}
-                  className="w-14 h-14 rounded-full object-cover shrink-0 border-2 border-[#2a2a2e]"
+                  className="w-14 h-14 rounded-full object-cover shrink-0 border-2 border-white/[0.08]"
                   unoptimized
                 />
               </button>

@@ -160,7 +160,7 @@ export default function Schedule() {
 
   const selectedAnimes = scheduleData.get(selectedIndex) || [];
   const isLoadingSelected = loading.has(selectedIndex);
-  const displayedAnimes = showAll ? selectedAnimes : selectedAnimes.slice(0, 6);
+  const displayedAnimes = showAll ? selectedAnimes : selectedAnimes.slice(0, 8);
 
   const timeString = currentTime?.toLocaleTimeString("en-US", {
     hour: "2-digit",
@@ -170,16 +170,16 @@ export default function Schedule() {
   }) ?? "--:--:--";
 
   return (
-    <div className="bg-[#1a1a1f] rounded-lg overflow-hidden">
+    <div className="rounded-lg overflow-hidden">
       {/* Header with Tabs */}
       <div className="p-4 pb-0">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-white">
+          <h3 className="text-[22px] font-semibold text-[#ffbade]">
             Estimated Schedule
           </h3>
           <div className="flex items-center gap-2 text-sm">
             <span className="text-[#aaaaaa]">{getTimezoneString()}</span>
-            <span className="bg-[#ffbade] text-[#0d0d0f] px-2 py-0.5 rounded text-xs font-medium">
+            <span className="bg-[#ffbade] text-[#201f31] px-2 py-0.5 rounded text-xs font-medium">
               {timeString}
             </span>
           </div>
@@ -217,8 +217,8 @@ export default function Schedule() {
                   }}
                   className={`flex-shrink-0 w-[calc((100%-24px)/3)] md:w-[calc((100%-48px)/7)] py-2 rounded-lg text-center transition-colors ${
                     isSelected
-                      ? "bg-[#ffbade] text-[#0d0d0f]"
-                      : "bg-[#242428] text-[#aaaaaa] hover:text-white"
+                      ? "bg-[#ffbade] text-[#201f31]"
+                      : "bg-[#403f59] text-[#aaaaaa] hover:text-white"
                   }`}
                 >
                   <div className="text-sm font-medium">
@@ -263,7 +263,7 @@ export default function Schedule() {
               <div key={`${anime.id}-${index}`}>
                 <Link
                   href={`/anime/${anime.id}`}
-                  className="flex items-center gap-4 py-3 hover:bg-[#242428] -mx-4 px-4 transition-colors group"
+                  className="flex items-center gap-4 py-3 hover:bg-[#403f59] -mx-4 px-4 transition-colors group"
                 >
                   {/* Time */}
                   <span className="text-[#aaaaaa] text-sm font-medium w-14 shrink-0">
@@ -284,13 +284,13 @@ export default function Schedule() {
                   </div>
                 </Link>
                 {index < displayedAnimes.length - 1 && (
-                  <div className="h-px bg-[#2a2a2e]" />
+                  <div className="h-px bg-white/[0.08]" />
                 )}
               </div>
             ))}
 
             {/* Show More */}
-            {selectedAnimes.length > 6 && (
+            {selectedAnimes.length > 8 && (
               <button
                 onClick={() => setShowAll(!showAll)}
                 className="w-full text-center text-[#ffbade] text-sm py-3 hover:underline"

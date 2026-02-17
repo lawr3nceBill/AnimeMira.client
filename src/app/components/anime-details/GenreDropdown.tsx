@@ -18,7 +18,7 @@ export default function GenreDropdown({ genres }: GenreDropdownProps) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className="flex items-center gap-2 px-4 py-2.5 bg-[#1a1a1f] hover:bg-[#242428] text-white text-sm rounded-lg border border-[#2a2a2e] transition-colors min-w-[180px]"
+        className="flex items-center gap-2 px-4 py-2.5 bg-[#2b2a3e] hover:bg-[#403f59] text-white text-sm rounded-lg border border-white/[0.08] transition-colors min-w-[180px]"
       >
         <span className="text-[#aaaaaa]">Select Genre</span>
         <ChevronDown
@@ -31,7 +31,7 @@ export default function GenreDropdown({ genres }: GenreDropdownProps) {
         <div
           role="listbox"
           aria-label="Genre list"
-          className="absolute top-full left-0 mt-1 w-56 max-h-60 overflow-y-auto bg-[#1a1a1f] border border-[#2a2a2e] rounded-lg shadow-xl z-30"
+          className="absolute top-full left-0 mt-1 w-56 max-h-60 overflow-y-auto bg-[#2b2a3e] border border-white/[0.08] rounded-lg shadow-xl z-30"
         >
           {genres.map((genre, index) => (
             <button
@@ -42,7 +42,7 @@ export default function GenreDropdown({ genres }: GenreDropdownProps) {
                 setOpen(false);
                 router.push(`/genre/${genre.toLowerCase().replace(/\s+/g, "-")}`);
               }}
-              className="w-full text-left px-4 py-2.5 text-sm text-[#aaaaaa] hover:bg-[#242428] hover:text-white transition-colors"
+              className="w-full text-left px-4 py-2.5 text-sm text-[#aaaaaa] hover:bg-[#403f59] hover:text-white transition-colors"
             >
               {genre}
             </button>

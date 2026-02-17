@@ -15,12 +15,16 @@ interface CategoryColumnProps {
 
 export default function CategoryColumn({ category }: CategoryColumnProps) {
   return (
-    <div className="bg-[#16161a] rounded-lg p-4">
-      <h3 className="text-lg font-semibold text-white mb-4">{category.title}</h3>
+    <div className="py-2">
+      <h3 className="text-[22px] font-semibold text-[#ffbade] mb-4">
+        {category.title}
+      </h3>
 
-      <div className="divide-y divide-[#2a2a2e]">
+      <div>
         {category.items.slice(0, 5).map((anime) => (
-          <AnimeListItem key={anime.id} anime={anime} />
+          <div key={anime.id} className="border-b border-white/[0.075]">
+            <AnimeListItem anime={anime} />
+          </div>
         ))}
       </div>
 

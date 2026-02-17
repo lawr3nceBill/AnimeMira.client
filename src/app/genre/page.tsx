@@ -37,15 +37,15 @@ export default async function GenrePage() {
   const genres = await getGenres();
 
   return (
-    <div className="min-h-screen bg-[#0d0d0f]">
-      <main className="max-w-[1400px] mx-auto px-4 py-8">
+    <div className="min-h-screen bg-[#201f31]">
+      <main className="max-w-[1800px] mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-white mb-8">Browse by Genre</h1>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
           {genres.map((genre) => (
             <Link
               key={genre}
               href={`/genre/${genre.toLowerCase().replace(/\s+/g, "-")}`}
-              className="px-4 py-4 bg-[#1a1a1f] hover:bg-[#242428] text-[#aaaaaa] hover:text-[#ffbade] text-sm font-medium rounded-lg border border-[#2a2a2e] transition-colors text-center"
+              className="px-4 py-4 bg-[#2b2a3e] hover:bg-[#403f59] text-[#aaaaaa] hover:text-[#ffbade] text-sm font-medium rounded-lg border border-white/[0.08] transition-colors text-center"
             >
               {genre}
             </Link>

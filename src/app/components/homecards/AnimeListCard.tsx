@@ -6,7 +6,7 @@ import { Captions, Mic } from "lucide-react";
 export default function AnimeListCard({ anime }: { anime: Anime }) {
   return (
     <Link href={`/anime/${anime.id}`} className="group">
-      <div className="flex items-center gap-3 p-2.5 bg-[#1a1a1f] rounded-lg hover:bg-[#242428] transition-colors">
+      <div className="flex items-center gap-3 p-2.5 bg-[#2b2a3e] rounded-lg hover:bg-[#403f59] transition-colors">
         {/* Poster */}
         <div className="w-12 h-16 rounded overflow-hidden shrink-0">
           <Image
@@ -34,12 +34,12 @@ export default function AnimeListCard({ anime }: { anime: Anime }) {
 
             {anime.episodes.dub && anime.episodes.dub > 0 && (
               <div className="flex items-center gap-1 text-xs">
-                <Mic className="w-3 h-3 text-[#c9b2ff]" />
-                <span className="text-[#c9b2ff]">{anime.episodes.dub}</span>
+                <Mic className="w-3 h-3 text-[#B9E7FF]" />
+                <span className="text-[#B9E7FF]">{anime.episodes.dub}</span>
               </div>
             )}
 
-            <span className="w-1 h-1 rounded-full bg-[#666666]"></span>
+            <span className="w-1 h-1 rounded-full bg-white/30"></span>
 
             {/* Type */}
             <span className="text-xs text-[#aaaaaa]">{anime.type}</span>

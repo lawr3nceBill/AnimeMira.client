@@ -11,12 +11,12 @@ export default function AnimeListItem({ anime }: AnimeListItemProps) {
   return (
     <Link href={`/anime/${anime.id}`} className="group">
       <div className="flex items-center gap-3 py-3">
-        <div className="relative w-14 h-20 rounded overflow-hidden flex-shrink-0">
+        <div className="relative w-[60px] h-[76px] rounded-[0.3rem] overflow-hidden flex-shrink-0">
           <Image
             src={anime.poster}
             alt={anime.title}
             fill
-            sizes="56px"
+            sizes="60px"
             className="object-cover group-hover:scale-105 transition-transform duration-300"
           />
         </div>
@@ -25,20 +25,21 @@ export default function AnimeListItem({ anime }: AnimeListItemProps) {
           <h4 className="text-sm font-medium text-white group-hover:text-[#ffbade] transition-colors line-clamp-2 mb-2">
             {anime.title}
           </h4>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 text-xs font-medium bg-[#2a2a2e] text-white/80 rounded">
-              {anime.type}
-            </span>
+          <div className="flex items-center gap-0">
             {anime.episodes.sub > 0 && (
-              <span className="px-2 py-0.5 text-xs font-medium bg-[#b0e3af]/20 text-[#b0e3af] rounded">
-                <Captions className="w-3 h-3 inline mr-1" /> SUB {anime.episodes.sub}
-              </span>
+              <div className="flex items-center gap-1 px-1.5 py-0.5 bg-[#b0e3af] text-[#111] text-[11px] font-semibold rounded-l">
+                <Captions className="w-3 h-3" />
+                <span>{anime.episodes.sub}</span>
+              </div>
             )}
             {anime.episodes.dub > 0 && (
-              <span className="px-2 py-0.5 text-xs font-medium bg-[#c9b2ff]/20 text-[#c9b2ff] rounded">
-                <Mic className="w-3 h-3 inline mr-1" /> DUB {anime.episodes.dub}
-              </span>
+              <div className="flex items-center gap-1 px-1.5 py-0.5 bg-[#B9E7FF] text-[#111] text-[11px] font-semibold rounded-r">
+                <Mic className="w-3 h-3" />
+                <span>{anime.episodes.dub}</span>
+              </div>
             )}
+            <span className="text-white/30 text-xs mx-2">|</span>
+            <span className="text-white/50 text-xs">{anime.type}</span>
           </div>
         </div>
       </div>
