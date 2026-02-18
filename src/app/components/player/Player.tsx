@@ -32,6 +32,7 @@ import { handleKeydown } from "./useKeyboardShortcuts";
 import { restorePlaybackPosition, markEpisodeWatched, saveContinueWatching } from "./useWatchHistory";
 import { cleanupHLSInstance, cleanupVideoListeners, createPlayM3u8 } from "./useHlsPlayer";
 import { addPlayerSettings, addSubtitleSettings } from "./playerSettings";
+import autoSkipPlugin from "./autoSkip";
 
 // Disable Artplayer logs and context menu
 if (typeof window !== "undefined") {
@@ -119,8 +120,8 @@ export default function Player({
     [proxy]
   );
 
-  const currentEpisodeIndex = episodes?.findIndex((episode) =>
-    episode.id.includes(`ep=${episodeId}`)
+  const currentEpisodeIndex = episodes?.findIndex(
+    (ep) => ep.episodeNumber === parseInt(episodeId)
   );
 
   // Save progress on tab close or visibility change
@@ -195,6 +196,17 @@ export default function Player({
       chapters.push({ start: outro.start, end: outro.end, title: "outro" });
     }
 
+    // Build skip ranges for auto-skip plugin
+    const skipRanges: [number, number][] = [];
+    if (autoSkipIntro) {
+      if (intro?.start !== 0 || intro?.end !== 0) {
+        skipRanges.push([intro.start, intro.end]);
+      }
+      if (outro?.start !== 0 || outro?.end !== 0) {
+        skipRanges.push([outro.start, outro.end]);
+      }
+    }
+
     // Read saved time BEFORE creating player so we can suppress autoplay
     const savedTime = restorePlaybackPosition(animeInfo?.data_id, episodeId);
 
@@ -232,6 +244,7 @@ export default function Player({
         }),
         ...(!isMobile ? [artplayerPluginUploadSubtitle()] : []),
         artplayerPluginChapter({ chapters }),
+        ...(skipRanges.length > 0 ? [autoSkipPlugin(skipRanges)] : []),
       ],
       subtitle: {
         style: {

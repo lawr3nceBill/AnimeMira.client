@@ -7,6 +7,7 @@ interface VideoListeners {
   waiting?: () => void;
   playing?: () => void;
   timeupdate?: () => void;
+  ended?: () => void;
 }
 
 interface HlsPlayerRefs {
@@ -36,6 +37,7 @@ export function cleanupVideoListeners(
   if (listeners.waiting) video.removeEventListener("waiting", listeners.waiting);
   if (listeners.playing) video.removeEventListener("playing", listeners.playing);
   if (listeners.timeupdate) video.removeEventListener("timeupdate", listeners.timeupdate);
+  if (listeners.ended) video.removeEventListener("ended", listeners.ended);
 
   videoListenersRef.current = {};
 }
@@ -75,21 +77,16 @@ export function registerVideoListeners(
     }
   };
 
-  refs.videoListenersRef.current.timeupdate = () => {
-    const currentTime = Math.round(video.currentTime);
-    const duration = Math.round(video.duration);
-    if (duration > 0 && currentTime >= duration) {
-      art.pause();
-      if (
-        options.currentEpisodeIndex < options.episodes?.length - 1 &&
-        options.autoNext &&
-        options.playNext
-      ) {
-        const nextEpisode = options.episodes[options.currentEpisodeIndex + 1];
-        const nextEpId = nextEpisode.id.match(/ep=(\d+)/)?.[1];
-        if (nextEpId) {
-          options.playNext(nextEpId);
-        }
+  refs.videoListenersRef.current.ended = () => {
+    if (
+      options.currentEpisodeIndex >= 0 &&
+      options.currentEpisodeIndex < options.episodes?.length - 1 &&
+      options.autoNext &&
+      options.playNext
+    ) {
+      const nextEpisode = options.episodes[options.currentEpisodeIndex + 1];
+      if (nextEpisode) {
+        options.playNext(String(nextEpisode.episodeNumber));
       }
     }
   };
@@ -97,7 +94,7 @@ export function registerVideoListeners(
   video.addEventListener("stalled", refs.videoListenersRef.current.stalled);
   video.addEventListener("waiting", refs.videoListenersRef.current.waiting);
   video.addEventListener("playing", refs.videoListenersRef.current.playing);
-  video.addEventListener("timeupdate", refs.videoListenersRef.current.timeupdate);
+  video.addEventListener("ended", refs.videoListenersRef.current.ended);
 }
 
 export function createPlayM3u8(refs: HlsPlayerRefs, options: RegisterListenersOptions) {
