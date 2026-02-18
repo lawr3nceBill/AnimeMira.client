@@ -2,9 +2,11 @@ import Link from "next/link";
 import { Anime } from "@/app/types";
 import Image from "next/image";
 import { Captions, Mic, Play } from "lucide-react";
+import AnimeHoverCard from "./AnimeHoverCard";
 
 export default function AnimeCard({ anime }: { anime: Anime }) {
   return (
+    <AnimeHoverCard animeId={anime.id}>
     <Link href={`/anime/${anime.id}`} className="group block anime-card">
       <div className="relative overflow-hidden">
         {/* Poster Image */}
@@ -51,5 +53,6 @@ export default function AnimeCard({ anime }: { anime: Anime }) {
         </div>
       </div>
     </Link>
+    </AnimeHoverCard>
   );
 }

@@ -171,21 +171,49 @@ export default function EpisodeList({
               const isCurrent = ep.episodeNumber === currentEpisode;
               const isWatched = watchedEpisodes.has(ep.episodeNumber);
               return (
-                <button
-                  key={ep.id}
-                  ref={isCurrent ? currentEpisodeRef : null}
-                  onClick={() => onEpisodeSelect(ep.episodeNumber)}
-                  className={`h-10 flex items-center justify-center text-sm font-medium rounded-md transition-all ${
-                    isCurrent
-                      ? "bg-[#ffbade]/20 text-[#ffbade] border border-[#ffbade]/50"
-                      : isWatched
-                        ? "bg-[#ffbade]/8 text-[#ffbade]/70 border border-[#ffbade]/20 hover:text-white hover:bg-[#403f59] hover:border-[#ffbade]/50"
-                        : "bg-[#201f31] text-[#888888] hover:text-white hover:bg-[#403f59] border border-white/[0.08] hover:border-[#ffbade]/50"
-                  } ${ep.isFiller ? "border-l-2 border-l-orange-500" : ""}`}
-                  title={ep.title ? `Ep ${ep.episodeNumber}: ${ep.title}${ep.isFiller ? " (Filler)" : ""}${isWatched ? " (Watched)" : ""}` : `Episode ${ep.episodeNumber}${ep.isFiller ? " (Filler)" : ""}${isWatched ? " (Watched)" : ""}`}
-                >
-                  {ep.episodeNumber}
-                </button>
+                <div key={ep.id} className="relative group/ep">
+                  <button
+                    ref={isCurrent ? currentEpisodeRef : null}
+                    onClick={() => onEpisodeSelect(ep.episodeNumber)}
+                    className={`w-full h-10 flex items-center justify-center text-sm font-medium rounded-md transition-all ${
+                      isCurrent
+                        ? "bg-[#ffbade]/20 text-[#ffbade] border border-[#ffbade]/50"
+                        : isWatched
+                          ? "bg-[#ffbade]/8 text-[#ffbade]/70 border border-[#ffbade]/20 hover:text-white hover:bg-[#403f59] hover:border-[#ffbade]/50"
+                          : "bg-[#201f31] text-[#888888] hover:text-white hover:bg-[#403f59] border border-white/[0.08] hover:border-[#ffbade]/50"
+                    } ${ep.isFiller ? "border-l-2 border-l-orange-500" : ""}`}
+                  >
+                    {ep.episodeNumber}
+                  </button>
+
+                  {/* Hover tooltip */}
+                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/ep:block z-50 pointer-events-none">
+                    <div className="bg-[#1a1927] border border-white/10 rounded-lg px-3 py-2 shadow-xl shadow-black/40 whitespace-nowrap max-w-[200px]">
+                      <p className="text-xs font-medium text-white truncate">
+                        {ep.title || `Episode ${ep.episodeNumber}`}
+                      </p>
+                      <div className="flex items-center gap-2 mt-1">
+                        {ep.isFiller && (
+                          <span className="text-[10px] px-1.5 py-0.5 bg-orange-500/20 text-orange-400 rounded">
+                            Filler
+                          </span>
+                        )}
+                        {isWatched && (
+                          <span className="text-[10px] px-1.5 py-0.5 bg-[#ffbade]/10 text-[#ffbade]/60 rounded">
+                            Watched
+                          </span>
+                        )}
+                        {isCurrent && (
+                          <span className="text-[10px] px-1.5 py-0.5 bg-[#ffbade]/20 text-[#ffbade] rounded">
+                            Playing
+                          </span>
+                        )}
+                      </div>
+                      {/* Arrow */}
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[5px] border-t-white/10" />
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </div>

@@ -9,6 +9,7 @@ import {
   Plus,
 } from "lucide-react";
 import type { AnimeDetails } from "@/app/types";
+import ExpandableSynopsis from "../ExpandableSynopsis";
 
 interface HeroSectionProps {
   animeData: AnimeDetails;
@@ -121,10 +122,13 @@ export default function HeroSection({ animeData, animeId }: HeroSectionProps) {
               </div>
 
               {/* Description */}
-              <div className="hidden md:block mb-0">
-                <p className="text-white/80 text-[13px] font-light leading-[1.5em] line-clamp-4">
-                  {animeData.synopsis}
-                </p>
+              <div className="mb-0">
+                <ExpandableSynopsis
+                  synopsis={animeData.synopsis}
+                  seoText={`Amira is the best site to watch ${animeData.title} SUB online${animeData.episodes.dub > 0 ? `, or you can even watch ${animeData.title} DUB in HD quality` : ""}.${animeData.studios ? ` You can also find ${animeData.studios} anime on Amira website.` : ""}`}
+                  textClassName="text-white/80 text-[13px] font-light leading-[1.5em]"
+                  seoClassName="text-white/40 text-[12px] font-light leading-[1.5em] mt-3"
+                />
               </div>
             </div>
 

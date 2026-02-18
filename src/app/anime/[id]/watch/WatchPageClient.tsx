@@ -19,6 +19,7 @@ import Player from "@/app/components/player/Player";
 import ScheduleCountdown from "@/app/components/watch/ScheduleCountdown";
 import RecommendedAnime from "@/app/components/watch/RecommendedAnime";
 import WatchCharacters from "@/app/components/watch/WatchCharacters";
+import ExpandableSynopsis from "@/app/components/ExpandableSynopsis";
 import { apiFetch } from "@/utils/api";
 import { env } from "@/config/env";
 import { SERVERS } from "@/config/constants";
@@ -610,9 +611,14 @@ export default function WatchPageClient({
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-[#888888] leading-relaxed mb-3 line-clamp-6">
-                        {animeInfo.synopsis}
-                      </p>
+                      <div className="mb-3">
+                        <ExpandableSynopsis
+                          synopsis={animeInfo.synopsis}
+                          seoText={`Amira is the best site to watch ${animeInfo.title} SUB online${animeInfo.episodes.dub > 0 ? `, or you can even watch ${animeInfo.title} DUB in HD quality` : ""}.${animeInfo.studios ? ` You can also find ${animeInfo.studios} anime on Amira website.` : ""}`}
+                          textClassName="text-sm text-[#888888] leading-relaxed"
+                          seoClassName="text-xs text-[#666666] leading-relaxed mt-2"
+                        />
+                      </div>
                       <Link
                         href={`/anime/${animeId}`}
                         className="inline-block px-4 py-2 text-xs font-medium bg-white/10 text-white hover:bg-white/20 rounded-md transition-colors"
@@ -704,9 +710,14 @@ export default function WatchPageClient({
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-[#888888] line-clamp-3 mb-2">
-                    {animeInfo.synopsis}
-                  </p>
+                  <div className="mb-2">
+                    <ExpandableSynopsis
+                      synopsis={animeInfo.synopsis}
+                      seoText={`Amira is the best site to watch ${animeInfo.title} SUB online${animeInfo.episodes.dub > 0 ? `, or you can even watch ${animeInfo.title} DUB in HD quality` : ""}.${animeInfo.studios ? ` You can also find ${animeInfo.studios} anime on Amira website.` : ""}`}
+                      textClassName="text-sm text-[#888888]"
+                      seoClassName="text-xs text-[#666666] leading-relaxed mt-2"
+                    />
+                  </div>
                   <Link
                     href={`/anime/${animeId}`}
                     className="inline-block px-3 py-1.5 text-xs font-medium bg-white/10 text-white hover:bg-white/20 rounded-md transition-colors"
