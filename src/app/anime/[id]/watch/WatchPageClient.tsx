@@ -379,8 +379,8 @@ export default function WatchPageClient({
                   </div>
 
                   {/* 2. CONTROLS BAR */}
-                  <div className="flex items-center justify-between flex-wrap gap-2 bg-[#11101a] px-3 py-1.5">
-                    <div className="flex items-center gap-1 flex-wrap">
+                  <div className="flex items-center justify-between gap-2 bg-[#11101a] px-3 py-1.5 overflow-x-auto">
+                    <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={() => setExpanded((v) => !v)}
                         className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[#aaaaaa] hover:text-white hover:bg-white/[0.06] transition-colors"
@@ -409,7 +409,7 @@ export default function WatchPageClient({
                         onToggle={() => setAutoSkip((v) => !v)}
                       />
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 shrink-0">
                       {hasPrev && (
                         <button
                           onClick={() => handleEpisodeChange(currentEp - 1)}
