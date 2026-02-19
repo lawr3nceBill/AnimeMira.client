@@ -13,6 +13,8 @@ import {
   Maximize2,
   Minimize2,
   SkipForward,
+  Play,
+  FastForward,
 } from "lucide-react";
 import EpisodeList from "@/app/components/EpisodeList";
 import Player from "@/app/components/player/Player";
@@ -38,11 +40,13 @@ interface WatchPageClientProps {
   initialAnimeInfo: AnimeDetails | null;
 }
 
-function Toggle({
+function IconToggle({
+  icon: Icon,
   label,
   enabled,
   onToggle,
 }: {
+  icon: React.ElementType;
   label: string;
   enabled: boolean;
   onToggle: () => void;
@@ -50,20 +54,15 @@ function Toggle({
   return (
     <button
       onClick={onToggle}
-      className="flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-colors select-none hover:bg-white/[0.04]"
+      title={`${label}: ${enabled ? "On" : "Off"}`}
+      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors select-none ${
+        enabled
+          ? "text-[#ffbade] bg-[#ffbade]/10 hover:bg-[#ffbade]/20"
+          : "text-[#555] hover:text-[#888] hover:bg-white/[0.04]"
+      }`}
     >
-      <span className="text-[#aaaaaa]">{label}</span>
-      <span
-        className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-          enabled ? "bg-[#ffbade]" : "bg-[#444]"
-        }`}
-      >
-        <span
-          className={`inline-block h-3.5 w-3.5 rounded-full bg-white transition-transform ${
-            enabled ? "translate-x-[18px]" : "translate-x-[3px]"
-          }`}
-        />
-      </span>
+      <Icon className="w-3.5 h-3.5" />
+      <span>{label}</span>
     </button>
   );
 }
@@ -283,10 +282,10 @@ export default function WatchPageClient({
           {/* ═══════════════════════════════════════
            *  3-COLUMN WRAPPER (desktop)
            * ═══════════════════════════════════════ */}
-          <div className="relative">
+          <div className="xl:flex xl:gap-0">
             {/* ── LEFT: EPISODE LIST (xl only, 300px) ── */}
-            <div className="hidden xl:block absolute left-0 top-0 bottom-0 w-[300px] bg-[#191826] rounded-l-lg overflow-hidden z-10">
-              <div className="pt-3 pb-1 h-full flex flex-col">
+            <div className="hidden xl:block w-[300px] shrink-0 bg-[#191826] rounded-l-lg">
+              <div className="pt-3 pb-1">
                 <h3 className="font-semibold text-white text-sm mb-2 px-4">
                   List of Episodes{" "}
                   {episodes.length > 0 && (
@@ -295,7 +294,7 @@ export default function WatchPageClient({
                     </span>
                   )}
                 </h3>
-                <div className="pl-3 pr-3  flex-1 overflow-hidden">
+                <div className="pl-3 pr-3">
                   <EpisodeList
                     episodes={episodes}
                     animeId={animeId}
@@ -308,7 +307,7 @@ export default function WatchPageClient({
             </div>
 
             {/* ── CENTER + RIGHT wrapper ─────────── */}
-            <div className="xl:pl-[300px]">
+            <div className="xl:flex-1 xl:min-w-0">
               <div className="relative">
                 {/* ── CENTER COLUMN (player area) ── */}
                 <div
@@ -380,8 +379,8 @@ export default function WatchPageClient({
                   </div>
 
                   {/* 2. CONTROLS BAR */}
-                  <div className="flex items-center justify-between gap-2 bg-[#11101a] px-3 py-1.5 overflow-x-auto">
-                    <div className="flex items-center gap-1 shrink-0">
+                  <div className="bg-[#11101a] px-3 py-1.5">
+                    <div className="flex items-center justify-center xl:justify-start gap-1 flex-wrap">
                       <button
                         onClick={() => setExpanded((v) => !v)}
                         className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[#aaaaaa] hover:text-white hover:bg-white/[0.06] transition-colors"
@@ -394,42 +393,47 @@ export default function WatchPageClient({
                         Expand
                       </button>
                       <div className="hidden xl:block w-px h-4 bg-white/10 mx-1" />
-                      <Toggle
+                      <IconToggle
+                        icon={Play}
                         label="Auto Play"
                         enabled={autoPlay}
                         onToggle={() => setAutoPlay((v) => !v)}
                       />
-                      <Toggle
+                      <IconToggle
+                        icon={SkipForward}
                         label="Auto Next"
                         enabled={autoNext}
                         onToggle={() => setAutoNext((v) => !v)}
                       />
-                      <Toggle
+                      <IconToggle
+                        icon={FastForward}
                         label="Auto Skip"
                         enabled={autoSkip}
                         onToggle={() => setAutoSkip((v) => !v)}
                       />
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      {hasPrev && (
-                        <button
-                          onClick={() => handleEpisodeChange(currentEp - 1)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#aaaaaa] hover:text-white bg-white/[0.06] hover:bg-white/[0.1] rounded-md transition-colors"
-                        >
-                          <SkipForward className="w-3.5 h-3.5 rotate-180" />
-                          Prev
-                        </button>
-                      )}
-                      {hasNext && (
-                        <button
-                          onClick={() => handleEpisodeChange(currentEp + 1)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111] bg-[#ffbade] hover:bg-[#ffa8ce] rounded-md transition-colors"
-                        >
-                          Next
-                          <SkipForward className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
+                    {(hasPrev || hasNext) && (
+                      <div className="flex items-center justify-center xl:justify-start gap-2 mt-1.5 pt-1.5 border-t border-white/[0.06]">
+                        {hasPrev && (
+                          <button
+                            onClick={() => handleEpisodeChange(currentEp - 1)}
+                            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#aaaaaa] hover:text-white bg-white/[0.06] hover:bg-white/[0.1] rounded-md transition-colors"
+                          >
+                            <SkipForward className="w-3.5 h-3.5 rotate-180" />
+                            Prev
+                          </button>
+                        )}
+                        {hasNext && (
+                          <button
+                            onClick={() => handleEpisodeChange(currentEp + 1)}
+                            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111] bg-[#ffbade] hover:bg-[#ffa8ce] rounded-md transition-colors"
+                          >
+                            Next
+                            <SkipForward className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* 3. SERVER SELECTION */}
