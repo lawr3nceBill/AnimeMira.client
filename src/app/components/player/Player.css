@@ -462,6 +462,10 @@
   padding: 15px 20px !important;
 }
 
+.art-fullscreen .skip-intro-button {
+  bottom: 130px !important;
+}
+
 .art-fullscreen .art-control {
   height: 50px !important;
 }

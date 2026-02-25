@@ -391,7 +391,7 @@ export default function Player({
         name: "skip-button",
         html: `<button class="skip-intro-button" style="
           display: none; position: absolute; bottom: 85px; right: 10px;
-          background: transparent; color: #fff; border: 2px solid #fff;
+          background: transparent; color: #ffbade; border: 2px solid #ffbade;
           padding: 5px 10px; border-radius: 5px; font-size: 1.15rem; font-weight: 500;
           cursor: pointer; z-index: 100; transition: all 0.2s ease;
         ">Skip Intro</button>`,
