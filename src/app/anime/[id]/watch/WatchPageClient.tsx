@@ -174,13 +174,31 @@ export default function WatchPageClient({
     if (episodes.length === 0) return;
     setLoading(true);
     const streamId = epData?.id || `${animeId}::ep=${episode}`;
-    apiFetch<StreamApiResponse>(
-      `/stream?id=${encodeURIComponent(streamId)}&type=${type}&server=${server}`
-    )
-      .then((d) => setStreamData(d.success && d.data ? d.data : null))
+
+    const tryStream = (srv: string) =>
+      apiFetch<StreamApiResponse>(
+        `/stream?id=${encodeURIComponent(streamId)}&type=${type}&server=${srv}`
+      ).then((d) => (d.success && d.data ? d.data : null));
+
+    tryStream(server)
+      .then(async (data) => {
+        if (data) return data;
+        // Auto-fallback: try other available servers
+        const srvList = availableServers?.[type] || [];
+        for (const s of srvList) {
+          if (s.name === server || s.name === "megaplay" || s.name === "vidwish") continue;
+          const fallback = await tryStream(s.name).catch(() => null);
+          if (fallback) {
+            setServer(s.name);
+            return fallback;
+          }
+        }
+        return null;
+      })
+      .then((d) => setStreamData(d))
       .catch(() => setStreamData(null))
       .finally(() => setLoading(false));
-  }, [animeId, episode, episodes, type, server, animeInfo?.episodes?.dub]);
+  }, [animeId, episode, episodes, type, server, animeInfo?.episodes?.dub, availableServers]);
 
   /* ── handlers ──────────────────────────────────── */
   const handleEpisodeChange = useCallback(
@@ -228,22 +246,7 @@ export default function WatchPageClient({
   const currentEp = parseInt(episode);
   const hasPrev = currentEp > 1;
   const hasNext = episodes.length > 0 && currentEp < episodes.length;
-
-  /* ============================================================
-   *  RENDER — Anipaca desktop layout (3 columns):
-   *
-   *  ┌── 300px ──┐┌───────── center ──────────┐┌── ~25% ──┐
-   *  │ Episodes  ││ Player                     ││ Poster   │
-   *  │ (list)    ││ Controls bar               ││ Title    │
-   *  │           ││ SUB: [HD-2] [HD-3]         ││ Stats    │
-   *  │           ││ DUB: [HD-2] [HD-3]         ││ Synopsis │
-   *  │           ││ Schedule countdown          ││ Genres   │
-   *  │           ││ More Seasons                ││          │
-   *  └───────────┘└────────────────────────────┘└──────────┘
-   *
-   *  "Expand" hides right column, player goes wider.
-   *  Below xl: single column (episodes move below servers).
-   * ============================================================ */
+  
   return (
     <div className="min-h-screen bg-[#201f31]">
       {/* ── blurred cover ──────────────────────── */}
@@ -380,7 +383,7 @@ export default function WatchPageClient({
 
                   {/* 2. CONTROLS BAR */}
                   <div className="bg-[#11101a] px-3 py-1.5">
-                    <div className="flex items-center justify-center xl:justify-start gap-1 flex-wrap">
+                    <div className="flex items-center gap-1 flex-wrap">
                       <button
                         onClick={() => setExpanded((v) => !v)}
                         className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[#aaaaaa] hover:text-white hover:bg-white/[0.06] transition-colors"
@@ -413,7 +416,7 @@ export default function WatchPageClient({
                       />
                     </div>
                     {(hasPrev || hasNext) && (
-                      <div className="flex items-center justify-center xl:justify-start gap-2 mt-1.5 pt-1.5 border-t border-white/[0.06]">
+                      <div className="flex items-center gap-2 mt-1.5 pt-1.5 border-t border-white/[0.06]">
                         {hasPrev && (
                           <button
                             onClick={() => handleEpisodeChange(currentEp - 1)}

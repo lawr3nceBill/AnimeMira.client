@@ -16,8 +16,11 @@ export const GENRE_LIST = [
 ] as const;
 
 export const SERVERS = [
+  // { value: "hd-1", label: "HD-1" },
   { value: "hd-2", label: "HD-2" },
-  { value: "hd-3", label: "HD-3" },
+  // { value: "hd-3", label: "HD-3" },
+  // { value: "megaplay", label: "Megaplay" },
+  // { value: "vidwish", label: "Vidwish" },
 ] as const;
 
 export const CATEGORY_MAP: Record<string, { title: string; apiQuery: string }> = {
