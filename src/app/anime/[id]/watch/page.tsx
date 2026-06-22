@@ -1,9 +1,10 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 import WatchPageClient from "./WatchPageClient";
-import { AnimeDetails, AnimeApiResponse } from "@/app/types";
+import { AnimeDetails } from "@/app/types";
 import { Loader2 } from "lucide-react";
 import { env } from "@/config/env";
+import { getAnime } from "@/utils/animeApi";
 
 const siteUrl = env.siteUrl;
 
@@ -14,22 +15,7 @@ interface PageProps {
 
 async function getAnimeData(id: string): Promise<AnimeDetails | null> {
   try {
-    const response = await fetch(
-      `${env.apiUrl}/anime/${id}`,
-      { next: { revalidate: 3600 } }
-    );
-
-    if (!response.ok) {
-      return null;
-    }
-
-    const result: AnimeApiResponse = await response.json();
-
-    if (result.success && result.data) {
-      return result.data;
-    }
-
-    return null;
+    return await getAnime(id);
   } catch (error) {
     console.error("Error fetching anime data:", error);
     return null;

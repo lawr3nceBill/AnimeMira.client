@@ -64,8 +64,8 @@ export default function OverviewTab({ animeData, animeId }: OverviewTabProps) {
         </section>
       )}
 
-      {/* Characters & Voice Actors */}
-      <CharacterSection animeId={animeId} />
+      {/* Characters & Voice Actors (sourced from AniList) */}
+      <CharacterSection title={animeData.title} />
 
       {/* Recommended for you */}
       {animeData.mostPopular && animeData.mostPopular.length > 0 && (

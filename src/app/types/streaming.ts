@@ -25,8 +25,8 @@ export interface TimeRange {
 /** Server types available */
 export type StreamServer = "hd-1" | "hd-2" | "hd-3" | "megaplay" | "vidwish";
 
-/** Stream type (sub or dub) */
-export type StreamType = "sub" | "dub";
+/** Stream category (sub, dub, or hard-sub) */
+export type StreamType = "sub" | "dub" | "hsub";
 
 /** Individual stream data from API */
 export interface StreamData {
@@ -48,7 +48,7 @@ export interface StreamData {
 /** Individual server info */
 export interface ServerInfo {
   index: number;
-  type: "sub" | "dub";
+  type: "sub" | "dub" | "hsub";
   id: number;
   name: string;
 }
@@ -58,6 +58,7 @@ export interface ServersData {
   episode: number;
   sub: ServerInfo[];
   dub: ServerInfo[];
+  hsub: ServerInfo[];
 }
 
 // Legacy types for backwards compatibility

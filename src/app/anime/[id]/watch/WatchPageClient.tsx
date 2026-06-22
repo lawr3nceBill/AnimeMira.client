@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,58 +13,25 @@ import {
   Maximize2,
   Minimize2,
   SkipForward,
-  Play,
-  FastForward,
 } from "lucide-react";
 import EpisodeList from "@/app/components/EpisodeList";
-import Player from "@/app/components/player/Player";
 import ScheduleCountdown from "@/app/components/watch/ScheduleCountdown";
 import RecommendedAnime from "@/app/components/watch/RecommendedAnime";
 import WatchCharacters from "@/app/components/watch/WatchCharacters";
+import Comments from "@/app/components/watch/Comments";
 import ExpandableSynopsis from "@/app/components/ExpandableSynopsis";
-import { apiFetch } from "@/utils/api";
-import { env } from "@/config/env";
+import { getAnime, getEpisodes, getServers, getSources } from "@/utils/animeApi";
 import { SERVERS } from "@/config/constants";
 import type {
   StreamData,
-  StreamApiResponse,
   Episode,
   ServersData,
-  ServersApiResponse,
-  EpisodesApiResponse,
   AnimeDetails,
 } from "@/app/types";
 
 interface WatchPageClientProps {
   animeId: string;
   initialAnimeInfo: AnimeDetails | null;
-}
-
-function IconToggle({
-  icon: Icon,
-  label,
-  enabled,
-  onToggle,
-}: {
-  icon: React.ElementType;
-  label: string;
-  enabled: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <button
-      onClick={onToggle}
-      title={`${label}: ${enabled ? "On" : "Off"}`}
-      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors select-none ${
-        enabled
-          ? "text-[#ffbade] bg-[#ffbade]/10 hover:bg-[#ffbade]/20"
-          : "text-[#555] hover:text-[#888] hover:bg-white/[0.04]"
-      }`}
-    >
-      <Icon className="w-3.5 h-3.5" />
-      <span>{label}</span>
-    </button>
-  );
 }
 
 export default function WatchPageClient({
@@ -75,64 +42,46 @@ export default function WatchPageClient({
   const searchParams = useSearchParams();
 
   const episode = searchParams.get("ep") || "1";
-  const [type, setType] = useState<"sub" | "dub">(() => {
+  const [type, setType] = useState<"sub" | "dub" | "hsub">(() => {
     const param = searchParams.get("type");
-    return param === "dub" ? "dub" : "sub";
+    return param === "dub" || param === "hsub" ? param : "sub";
   });
-  const [server, setServer] = useState(searchParams.get("server") || "hd-2");
+  // Server is NOT in the URL — it's a transient playback choice (hosts go down,
+  // and per-server URLs hurt sharing/SEO). Default to hd-2; a legacy ?server=
+  // param is still honored for old links, otherwise the user's last pick is
+  // restored from localStorage (see effect below).
+  const [server, setServer] = useState(() => {
+    const param = searchParams.get("server");
+    return param && SERVERS.some((s) => s.value === param) ? param : "hd-2";
+  });
   const [streamData, setStreamData] = useState<StreamData | null>(null);
   const [episodes, setEpisodes] = useState<Episode[]>([]);
   const [availableServers, setAvailableServers] = useState<ServersData | null>(
     null
   );
   const [loading, setLoading] = useState(true);
-  const [megaplayEpisodeId, setMegaplayEpisodeId] = useState<string | null>(
-    null
-  );
   const [animeInfo, setAnimeInfo] = useState<AnimeDetails | null>(
     initialAnimeInfo
   );
 
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [autoNext, setAutoNext] = useState(true);
-  const [autoSkip, setAutoSkip] = useState(true);
   const [expanded, setExpanded] = useState(false);
 
+  // Restore the remembered server on mount (unless a legacy ?server= was given).
   useEffect(() => {
-    const stored = localStorage.getItem("playerToggles");
-    if (stored) {
-      try {
-        const p = JSON.parse(stored);
-        if (typeof p.autoPlay === "boolean") setAutoPlay(p.autoPlay);
-        if (typeof p.autoNext === "boolean") setAutoNext(p.autoNext);
-        if (typeof p.autoSkip === "boolean") setAutoSkip(p.autoSkip);
-      } catch {}
-    }
+    if (searchParams.get("server")) return;
+    const saved = localStorage.getItem("preferredServer");
+    if (saved && SERVERS.some((s) => s.value === saved)) setServer(saved);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    localStorage.setItem(
-      "playerToggles",
-      JSON.stringify({ autoPlay, autoNext, autoSkip })
-    );
-  }, [autoPlay, autoNext, autoSkip]);
 
   /* ── data fetches ──────────────────────────────── */
   useEffect(() => {
-    apiFetch<EpisodesApiResponse>(`/episodes/${animeId}`)
-      .then((d) => {
-        if (d.success && d.data) setEpisodes(d.data);
-      })
-      .catch(console.error);
+    getEpisodes(animeId).then(setEpisodes).catch(console.error);
   }, [animeId]);
 
   useEffect(() => {
     if (initialAnimeInfo) return;
-    apiFetch<{ success: boolean; data: AnimeDetails }>(`/anime/${animeId}`)
-      .then((d) => {
-        if (d.success && d.data) setAnimeInfo(d.data);
-      })
-      .catch(console.error);
+    getAnime(animeId).then(setAnimeInfo).catch(console.error);
   }, [animeId, initialAnimeInfo]);
 
   useEffect(() => {
@@ -140,32 +89,24 @@ export default function WatchPageClient({
     const episodeNum = parseInt(episode);
     const epData = episodes.find((ep) => ep.episodeNumber === episodeNum);
     if (!epData) return;
-    const epMatch = epData.id.match(/[?&]ep=(\d+)/);
-    setMegaplayEpisodeId(epMatch ? epMatch[1] : null);
-    apiFetch<ServersApiResponse>(
-      `/servers/${encodeURIComponent(epData.id)}`
-    )
+    getServers(animeId, episodeNum)
       .then((d) => {
-        if (d.success && d.data) {
-          setAvailableServers(d.data);
-          const hasDub2 =
-            animeInfo?.episodes?.dub && episodeNum <= animeInfo.episodes.dub;
-          if (type === "dub" && !hasDub2) setType("sub");
+        setAvailableServers(d);
+        // If the current category has no servers for this episode, fall back to
+        // one that does (sub > hsub > dub). hianime exposes sub/dub/hsub.
+        if (d[type].length === 0) {
+          const next = (["sub", "hsub", "dub"] as const).find((c) => d[c].length > 0);
+          if (next) setType(next);
         }
       })
       .catch(console.error);
-  }, [episodes, episode, type, animeInfo?.episodes?.dub]);
+  }, [animeId, episodes, episode, type]);
 
   useEffect(() => {
-    if (server === "megaplay") {
-      setLoading(false);
-      setStreamData(null);
-      return;
-    }
     const episodeNum = parseInt(episode);
-    const hasDub2 =
-      animeInfo?.episodes?.dub && episodeNum <= animeInfo.episodes.dub;
-    if (type === "dub" && !hasDub2) return;
+    // If we know this category's server list for the episode and it's empty,
+    // skip the fetch (the servers effect will switch us to an available one).
+    if (availableServers && availableServers[type].length === 0) return;
     const epData = episodes.find((ep) => ep.episodeNumber === episodeNum);
     if (!epData && episodes.length > 0) {
       setLoading(false);
@@ -173,80 +114,90 @@ export default function WatchPageClient({
     }
     if (episodes.length === 0) return;
     setLoading(true);
-    const streamId = epData?.id || `${animeId}::ep=${episode}`;
 
-    const tryStream = (srv: string) =>
-      apiFetch<StreamApiResponse>(
-        `/stream?id=${encodeURIComponent(streamId)}&type=${type}&server=${srv}`
-      ).then((d) => (d.success && d.data ? d.data : null));
-
-    tryStream(server)
-      .then(async (data) => {
-        if (data) return data;
-        // Auto-fallback: try other available servers
-        const srvList = availableServers?.[type] || [];
-        for (const s of srvList) {
-          if (s.name === server || s.name === "megaplay" || s.name === "vidwish") continue;
-          const fallback = await tryStream(s.name).catch(() => null);
-          if (fallback) {
-            setServer(s.name);
-            return fallback;
-          }
-        }
-        return null;
-      })
+    // Load only the selected server — no auto-fallback. If it fails, the user
+    // picks another server manually.
+    getSources(animeId, episodeNum, server, type)
       .then((d) => setStreamData(d))
       .catch(() => setStreamData(null))
       .finally(() => setLoading(false));
-  }, [animeId, episode, episodes, type, server, animeInfo?.episodes?.dub, availableServers]);
+  }, [animeId, episode, episodes, type, server, availableServers]);
 
   /* ── handlers ──────────────────────────────────── */
   const handleEpisodeChange = useCallback(
     (n: number) =>
-      router.push(
-        `/anime/${animeId}/watch?ep=${n}&type=${type}&server=${server}`
-      ),
-    [animeId, type, server, router]
+      router.push(`/anime/${animeId}/watch?ep=${n}&type=${type}`),
+    [animeId, type, router]
   );
   const handleTypeChange = useCallback(
-    (t: "sub" | "dub") => {
+    (t: "sub" | "dub" | "hsub") => {
       setType(t);
-      router.push(
-        `/anime/${animeId}/watch?ep=${episode}&type=${t}&server=${server}`
-      );
+      router.push(`/anime/${animeId}/watch?ep=${episode}&type=${t}`);
     },
-    [animeId, episode, server, router]
+    [animeId, episode, router]
   );
-  const handleServerChange = useCallback((s: string) => setServer(s), []);
-  const handlePlayNext = useCallback(
-    (epId: string) => handleEpisodeChange(parseInt(epId)),
-    [handleEpisodeChange]
-  );
+  const handleServerChange = useCallback((s: string) => {
+    setServer(s);
+    try {
+      localStorage.setItem("preferredServer", s);
+    } catch {}
+  }, []);
 
   /* ── derived ───────────────────────────────────── */
-  const filteredSubtitles = useMemo(
-    () => streamData?.tracks.filter((t) => t.kind === "captions") || [],
-    [streamData]
-  );
-  const playerAnimeInfo = useMemo(
-    () => ({
-      id: animeId,
-      data_id: animeInfo?.id || animeId,
-      poster: animeInfo?.poster || "",
-      title: animeInfo?.title || "",
-      japanese_title: animeInfo?.alternativeTitle,
-      adultContent: animeInfo?.rating?.includes("R+"),
-    }),
-    [animeId, animeInfo]
-  );
-  const hasDub = !!(
-    animeInfo?.episodes?.dub &&
-    parseInt(episode) <= animeInfo.episodes.dub
-  );
+  // Show each category row when the API returns servers for it this episode.
+  // DUB falls back to the detail dub count if servers haven't loaded yet.
+  const hasDub =
+    (availableServers?.dub?.length ?? 0) > 0 ||
+    !!(
+      animeInfo?.episodes?.dub &&
+      parseInt(episode) <= animeInfo.episodes.dub
+    );
+  const hasHsub = (availableServers?.hsub?.length ?? 0) > 0;
   const currentEp = parseInt(episode);
   const hasPrev = currentEp > 1;
   const hasNext = episodes.length > 0 && currentEp < episodes.length;
-  
+
+  const renderServerRow = (
+    category: "sub" | "dub" | "hsub",
+    label: string,
+    Icon: React.ElementType,
+    color: string
+  ) => (
+    <div className="flex items-center gap-3 px-4 py-3 border-t border-white/[0.06]">
+      <span
+        className={`flex items-center gap-1.5 text-xs font-semibold ${color} shrink-0 w-14`}
+      >
+        <Icon className="w-4 h-4" /> {label}:
+      </span>
+      <div className="flex flex-wrap gap-1.5">
+        {SERVERS.map((s) => {
+          const list = availableServers?.[category] || [];
+          const isAvailable = list.some((sv) => sv.name === s.value);
+          const isActive = type === category && server === s.value;
+          return (
+            <button
+              key={`${category}-${s.value}`}
+              onClick={() => {
+                handleTypeChange(category);
+                handleServerChange(s.value);
+              }}
+              disabled={!isAvailable && availableServers !== null}
+              className={`px-4 py-1.5 text-xs font-medium rounded transition-colors ${
+                isActive
+                  ? "bg-[#ffbade] text-[#111]"
+                  : isAvailable || availableServers === null
+                  ? "bg-white/[0.06] text-[#aaaaaa] hover:text-white hover:bg-white/[0.1]"
+                  : "bg-white/[0.03] text-[#444] cursor-not-allowed"
+              }`}
+            >
+              {s.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-[#201f31]">
       {/* ── blurred cover ──────────────────────── */}
@@ -333,39 +284,21 @@ export default function WatchPageClient({
                       </div>
                     )}
 
-                    {server === "megaplay" && megaplayEpisodeId ? (
+                    {streamData?.link ? (
+                      // Every server is embedded as the host's own player in an
+                      // <iframe>. NOTE: no `sandbox` attr — some hosts detect a
+                      // sandboxed iframe and refuse to play. The cost is the embed
+                      // can navigate the top window; accepted in exchange for
+                      // playback.
                       <div className="relative aspect-video">
                         <iframe
-                          src={`${env.megaplayUrl}/${megaplayEpisodeId}/${type}`}
-                          className="w-full h-full"
-                          frameBorder="0"
-                          scrolling="no"
+                          key={streamData.link.file}
+                          src={streamData.link.file}
+                          className="absolute inset-0 w-full h-full border-0"
+                          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                           allowFullScreen
-                          allow="autoplay; fullscreen"
+                          referrerPolicy="origin"
                         />
-                      </div>
-                    ) : streamData?.link ? (
-                      <div className="relative aspect-video">
-                        <Player
-                          streamUrl={streamData.link.file}
-                          subtitles={filteredSubtitles}
-                          thumbnail={streamData.thumbnail}
-                          intro={streamData.intro}
-                          outro={streamData.outro}
-                          autoSkipIntro={autoSkip}
-                          autoPlay={autoPlay}
-                          autoNext={autoNext}
-                          episodeId={episode}
-                          episodes={episodes}
-                          playNext={handlePlayNext}
-                          animeInfo={playerAnimeInfo}
-                          episodeNum={episode}
-                          referer={streamData.referer}
-                        />
-                      </div>
-                    ) : server === "megaplay" && !megaplayEpisodeId ? (
-                      <div className="aspect-video flex items-center justify-center bg-[#1a1927]">
-                        <Loader2 className="w-8 h-8 animate-spin text-[#ffbade]" />
                       </div>
                     ) : (
                       <div className="aspect-video flex items-center justify-center bg-[#1a1927]">
@@ -395,25 +328,6 @@ export default function WatchPageClient({
                         )}
                         Expand
                       </button>
-                      <div className="hidden xl:block w-px h-4 bg-white/10 mx-1" />
-                      <IconToggle
-                        icon={Play}
-                        label="Auto Play"
-                        enabled={autoPlay}
-                        onToggle={() => setAutoPlay((v) => !v)}
-                      />
-                      <IconToggle
-                        icon={SkipForward}
-                        label="Auto Next"
-                        enabled={autoNext}
-                        onToggle={() => setAutoNext((v) => !v)}
-                      />
-                      <IconToggle
-                        icon={FastForward}
-                        label="Auto Skip"
-                        enabled={autoSkip}
-                        onToggle={() => setAutoSkip((v) => !v)}
-                      />
                     </div>
                     {(hasPrev || hasNext) && (
                       <div className="flex items-center gap-2 mt-1.5 pt-1.5 border-t border-white/[0.06]">
@@ -450,86 +364,15 @@ export default function WatchPageClient({
                       </strong>{" "}
                       &mdash; Click on the servers manually in case of error.
                     </div>
-                    {/* SUB row */}
-                    <div className="flex items-center gap-3 px-4 py-3 border-t border-white/[0.06]">
-                      <span className="flex items-center gap-1.5 text-xs font-semibold text-[#b0e3af] shrink-0 w-12">
-                        <Captions className="w-4 h-4" /> SUB:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {SERVERS.map((s) => {
-                          const subs = availableServers?.sub || [];
-                          const isAvailable = subs.some(
-                            (sv) => sv.name === s.value
-                          );
-                          const isActive =
-                            type === "sub" && server === s.value;
-                          return (
-                            <button
-                              key={`sub-${s.value}`}
-                              onClick={() => {
-                                handleTypeChange("sub");
-                                handleServerChange(s.value);
-                              }}
-                              disabled={
-                                !isAvailable && availableServers !== null
-                              }
-                              className={`px-4 py-1.5 text-xs font-medium rounded transition-colors ${
-                                isActive
-                                  ? "bg-[#ffbade] text-[#111]"
-                                  : isAvailable || availableServers === null
-                                  ? "bg-white/[0.06] text-[#aaaaaa] hover:text-white hover:bg-white/[0.1]"
-                                  : "bg-white/[0.03] text-[#444] cursor-not-allowed"
-                              }`}
-                            >
-                              {s.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                    {/* DUB row */}
-                    {hasDub && (
-                      <div className="flex items-center gap-3 px-4 py-3 border-t border-white/[0.06]">
-                        <span className="flex items-center gap-1.5 text-xs font-semibold text-[#B9E7FF] shrink-0 w-12">
-                          <Mic className="w-4 h-4" /> DUB:
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {SERVERS.map((s) => {
-                            const dubs = availableServers?.dub || [];
-                            const isAvailable = dubs.some(
-                              (sv) => sv.name === s.value
-                            );
-                            const isActive =
-                              type === "dub" && server === s.value;
-                            return (
-                              <button
-                                key={`dub-${s.value}`}
-                                onClick={() => {
-                                  handleTypeChange("dub");
-                                  handleServerChange(s.value);
-                                }}
-                                disabled={
-                                  !isAvailable && availableServers !== null
-                                }
-                                className={`px-4 py-1.5 text-xs font-medium rounded transition-colors ${
-                                  isActive
-                                    ? "bg-[#ffbade] text-[#111]"
-                                    : isAvailable || availableServers === null
-                                    ? "bg-white/[0.06] text-[#aaaaaa] hover:text-white hover:bg-white/[0.1]"
-                                    : "bg-white/[0.03] text-[#444] cursor-not-allowed"
-                                }`}
-                              >
-                                {s.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
+                    {/* SUB / HSUB / DUB rows */}
+                    {renderServerRow("sub", "SUB", Captions, "text-[#b0e3af]")}
+                    {hasHsub &&
+                      renderServerRow("hsub", "HSUB", Captions, "text-[#f0d58c]")}
+                    {hasDub && renderServerRow("dub", "DUB", Mic, "text-[#B9E7FF]")}
                   </div>
 
-                  {/* 4. SCHEDULE COUNTDOWN */}
-                  <ScheduleCountdown animeId={animeId} />
+                  {/* 4. SCHEDULE COUNTDOWN (sourced from AniList) */}
+                  <ScheduleCountdown title={animeInfo?.title ?? ""} />
 
                   {/* 5. MORE SEASONS */}
                   {animeInfo?.moreSeasons &&
@@ -739,7 +582,9 @@ export default function WatchPageClient({
           {/* ═══════════════════════════════════════
            *  BOTTOM SECTIONS (full width)
            * ═══════════════════════════════════════ */}
-          <WatchCharacters animeId={animeId} />
+          <WatchCharacters title={animeInfo?.title ?? ""} />
+
+          <Comments animeId={animeId} episode={episode} />
 
           {animeInfo?.recommended && (
             <RecommendedAnime anime={animeInfo.recommended} />

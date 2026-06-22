@@ -6,8 +6,8 @@ import Link from "next/link";
 import { Loader2, Search } from "lucide-react";
 import AnimeCard from "@/app/components/homecards/AnimeCard";
 import Pagination from "@/app/components/Pagination";
-import type { SearchApiResponse, SearchAnime } from "@/app/types";
-import { env } from "@/config/env";
+import type { SearchAnime } from "@/app/types";
+import { getCategory } from "@/utils/animeApi";
 import { CATEGORY_MAP } from "@/config/constants";
 
 interface CategoryPageClientProps {
@@ -35,15 +35,10 @@ export default function CategoryPageClient({ category }: CategoryPageClientProps
       if (!categoryInfo) return;
       setIsLoading(true);
       try {
-        const url = `${env.apiUrl}/${categoryInfo.apiQuery}?page=${page}`;
-        const response = await fetch(url);
-        const data: SearchApiResponse = await response.json();
-
-        if (data.success && data.data) {
-          setResults(data.data.response);
-          setTotalPages(data.data.pageInfo.totalPages);
-          setCurrentPage(data.data.pageInfo.currentPage);
-        }
+        const data = await getCategory(categoryInfo.apiQuery, page);
+        setResults(data.response);
+        setTotalPages(data.pageInfo.totalPages);
+        setCurrentPage(data.pageInfo.currentPage);
       } catch (error) {
         console.error("Category fetch error:", error);
       } finally {

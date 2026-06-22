@@ -4,6 +4,7 @@ import Footer from "./components/layout/Footer";
 import { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import { env } from "@/config/env";
+import { AuthProvider } from "./context/AuthContext";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -119,9 +120,11 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[#201f31]">
-        <Header />
-        <main className="pt-[70px]">{children}</main>
-        <Footer />
+        <AuthProvider>
+          <Header />
+          <main className="pt-[70px]">{children}</main>
+          <Footer />
+        </AuthProvider>
         <script
           dangerouslySetInnerHTML={{
             __html: `window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`,

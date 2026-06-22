@@ -68,6 +68,7 @@ interface Episode {
 
 interface PlayerProps {
   streamUrl: string;
+  streamType?: string;
   subtitles?: Track[];
   thumbnail?: string;
   intro?: TimeRange;
@@ -81,10 +82,12 @@ interface PlayerProps {
   animeInfo?: AnimeInfo;
   episodeNum: string;
   referer?: string;
+  onError?: () => void;
 }
 
 export default function Player({
   streamUrl,
+  streamType = "hls",
   subtitles = [],
   thumbnail,
   intro = { start: 0, end: 0 },
@@ -98,6 +101,7 @@ export default function Player({
   animeInfo,
   episodeNum,
   referer,
+  onError,
 }: PlayerProps) {
   const artRef = useRef<HTMLDivElement>(null);
   const artInstanceRef = useRef<Artplayer | null>(null);
@@ -182,27 +186,39 @@ export default function Player({
 
     const selectedProxy = m3u8proxy[Math.floor(Math.random() * m3u8proxy.length)] || proxy || "";
     const proxyBase = selectedProxy.endsWith("/") ? selectedProxy.slice(0, -1) : selectedProxy;
-    const proxyUrl = `${proxyBase}/cors?url=${encodeURIComponent(streamUrl)}&headers=${encodeURIComponent(headers)}`;
+
+    // Route streams + subtitles through the generic CORS proxy, which rewrites
+    // playlist URIs and forwards the Referer the CDN requires. Both hianime
+    // servers work through it: hd-1 (vibeplayer, needs the referer) and hd-2
+    // (Cloudflare-worker, open CORS + absolute URLs).
+    const cors = (u: string) =>
+      `${proxyBase}/cors?url=${encodeURIComponent(u)}&headers=${encodeURIComponent(headers)}`;
+
+    const proxyUrl = cors(streamUrl);
+
+    // Subtitles too — several CDNs hotlink-protect the .vtt files (403 when
+    // fetched directly by the browser).
+    const proxiedSubtitles = subtitles.map((s) => ({ ...s, file: cors(s.file) }));
 
     const isMobile = Artplayer.utils.isMobile;
     const hlsRefs = { hlsInstanceRef, stallTimeoutRef, videoListenersRef };
-    const hlsOptions = { currentEpisodeIndex, episodes, autoNext, playNext };
+    const hlsOptions = { currentEpisodeIndex, episodes, autoNext, playNext, onFatalError: onError };
 
     const chapters = [];
-    if (intro?.start !== 0 || intro?.end !== 0) {
+    if (intro && (intro.start !== 0 || intro.end !== 0)) {
       chapters.push({ start: intro.start, end: intro.end, title: "intro" });
     }
-    if (outro?.start !== 0 || outro?.end !== 0) {
+    if (outro && (outro.start !== 0 || outro.end !== 0)) {
       chapters.push({ start: outro.start, end: outro.end, title: "outro" });
     }
 
     // Build skip ranges for auto-skip plugin
     const skipRanges: [number, number][] = [];
     if (autoSkipIntro) {
-      if (intro?.start !== 0 || intro?.end !== 0) {
+      if (intro && (intro.start !== 0 || intro.end !== 0)) {
         skipRanges.push([intro.start, intro.end]);
       }
-      if (outro?.start !== 0 || outro?.end !== 0) {
+      if (outro && (outro.start !== 0 || outro.end !== 0)) {
         skipRanges.push([outro.start, outro.end]);
       }
     }
@@ -213,7 +229,7 @@ export default function Player({
     const art = new Artplayer({
       url: proxyUrl,
       container: artRef.current,
-      type: "m3u8",
+      type: streamType === "mp4" ? "mp4" : "m3u8",
       autoplay: savedTime ? false : autoPlay,
       volume: 1,
       setting: true,
@@ -322,7 +338,7 @@ export default function Player({
         fullscreenOn: fullScreenOnIcon,
         fullscreenOff: fullScreenOffIcon,
       },
-      customType: { m3u8: createPlayM3u8(hlsRefs, hlsOptions) },
+      customType: streamType === "mp4" ? {} : { m3u8: createPlayM3u8(hlsRefs, hlsOptions) },
     });
 
     artInstanceRef.current = art;
@@ -379,7 +395,7 @@ export default function Player({
       }, 2000);
 
       // Set default subtitle
-      const defaultSubtitle = subtitles?.find(
+      const defaultSubtitle = proxiedSubtitles?.find(
         (sub) => sub.label.toLowerCase() === "english"
       );
       if (defaultSubtitle) {
@@ -478,7 +494,7 @@ export default function Player({
 
       // Add settings menus
       addPlayerSettings(art);
-      addSubtitleSettings(art, subtitles);
+      addSubtitleSettings(art, proxiedSubtitles);
     });
 
     return () => {
@@ -519,7 +535,7 @@ export default function Player({
   }, [
     streamUrl, subtitles, intro, outro, episodeId, autoSkipIntro, autoPlay,
     thumbnail, animeInfo, episodeNum, referer, autoNext, currentEpisodeIndex,
-    episodes, playNext, proxy, m3u8proxy,
+    episodes, playNext, proxy, m3u8proxy, onError,
   ]);
 
   return <div ref={artRef} className="w-full h-full artplayer-video-player"></div>;

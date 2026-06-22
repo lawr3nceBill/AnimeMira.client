@@ -8,7 +8,7 @@ interface TrendingProps {
   trending?: TrendingAnime[];
   topAiring?: Anime[];
   mostPopular?: Anime[];
-  mostFavorite?: Anime[];
+  newReleases?: Anime[];
   latestCompleted?: Anime[];
 }
 
@@ -16,7 +16,7 @@ export default function Trending({
   trending,
   topAiring,
   mostPopular,
-  mostFavorite,
+  newReleases,
   latestCompleted,
 }: TrendingProps) {
   const trendingAnime = trending?.slice(0, 10) || [];
@@ -24,7 +24,7 @@ export default function Trending({
   const categories = [
     { title: "Top Airing", items: topAiring || [], href: "/category/top-airing" },
     { title: "Most Popular", items: mostPopular || [], href: "/category/most-popular" },
-    { title: "Most Favorite", items: mostFavorite || [], href: "/category/most-favorite" },
+    { title: "New Releases", items: newReleases || [], href: "/category/new-anime" },
     { title: "Latest Completed", items: latestCompleted || [], href: "/category/latest-completed" },
   ];
 

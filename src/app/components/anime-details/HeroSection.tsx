@@ -7,9 +7,13 @@ import {
   Captions,
   Mic,
   Plus,
+  Check,
 } from "lucide-react";
 import type { AnimeDetails } from "@/app/types";
 import ExpandableSynopsis from "../ExpandableSynopsis";
+import { useWatchlist } from "@/hooks/useWatchlist";
+import { useAuth } from "@/app/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 interface HeroSectionProps {
   animeData: AnimeDetails;
@@ -17,6 +21,22 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ animeData, animeId }: HeroSectionProps) {
+  const { user } = useAuth();
+  const router = useRouter();
+  const { isInList, toggle } = useWatchlist();
+  const inList = isInList(animeId);
+
+  const handleToggleList = async () => {
+    if (!user) { router.push("/login"); return; }
+    await toggle({
+      animeId,
+      title: animeData.title,
+      poster: animeData.poster,
+      type: animeData.type,
+      episodes: animeData.episodes,
+    });
+  };
+
   return (
     <div id="ani_detail" className="relative -mt-[70px]">
       <div className="relative w-full inline-block mb-0">
@@ -115,9 +135,19 @@ export default function HeroSection({ animeData, animeId }: HeroSectionProps) {
                     Watch now
                   </button>
                 </Link>
-                <button className="flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-white/90 text-[#111] font-medium rounded-[30px] transition-colors shadow-none">
-                  <Plus className="w-4 h-4 scale-[0.8]" />
-                  Add to List
+                <button
+                  onClick={handleToggleList}
+                  className={`flex items-center gap-2 px-5 py-2.5 font-medium rounded-[30px] transition-colors shadow-none ${
+                    inList
+                      ? "bg-[#ffbade] text-[#111] hover:bg-[#ffa8ce]"
+                      : "bg-white hover:bg-white/90 text-[#111]"
+                  }`}
+                >
+                  {inList ? (
+                    <><Check className="w-4 h-4 scale-[0.8]" />In List</>
+                  ) : (
+                    <><Plus className="w-4 h-4 scale-[0.8]" />Add to List</>
+                  )}
                 </button>
               </div>
 

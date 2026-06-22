@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { env } from "@/config/env";
+import { getHome } from "@/utils/animeApi";
 
 const siteUrl = env.siteUrl;
 
@@ -25,36 +26,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     // Fetch trending/popular anime to include in sitemap
-    const response = await fetch(`${env.apiUrl}/home`, {
-      next: { revalidate: 86400 }, // Revalidate daily
-    });
+    const homeData = await getHome();
 
-    if (response.ok) {
-      const data = await response.json();
-      const homeData = data.data;
+    // Combine various anime lists for sitemap
+    const allAnime = [
+      ...(homeData?.latestEpisode || []),
+      ...(homeData?.newAdded || []),
+      ...(homeData?.trending || []),
+      ...(homeData?.topAiring || []),
+      ...(homeData?.mostPopular || []),
+      ...(homeData?.mostFavorite || []),
+    ];
 
-      // Combine various anime lists for sitemap
-      const allAnime = [
-        ...(homeData?.latestEpisode || []),
-        ...(homeData?.newAdded || []),
-        ...(homeData?.trending || []),
-        ...(homeData?.topAiring || []),
-        ...(homeData?.mostPopular || []),
-        ...(homeData?.mostFavorite || []),
-      ];
+    // Remove duplicates by ID
+    const uniqueAnime = Array.from(
+      new Map(allAnime.map((anime: { id: string }) => [anime.id, anime])).values()
+    );
 
-      // Remove duplicates by ID
-      const uniqueAnime = Array.from(
-        new Map(allAnime.map((anime: { id: string }) => [anime.id, anime])).values()
-      );
-
-      animePages = uniqueAnime.map((anime: { id: string }) => ({
-        url: `${siteUrl}/anime/${anime.id}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.9,
-      }));
-    }
+    animePages = uniqueAnime.map((anime: { id: string }) => ({
+      url: `${siteUrl}/anime/${anime.id}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    }));
   } catch (error) {
     console.error("Error fetching anime for sitemap:", error);
   }

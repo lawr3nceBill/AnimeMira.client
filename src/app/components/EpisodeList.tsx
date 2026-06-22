@@ -8,7 +8,7 @@ interface EpisodeListProps {
   episodes: Episode[];
   animeId: string;
   currentEpisode?: number;
-  type?: "sub" | "dub";
+  type?: "sub" | "dub" | "hsub";
   onEpisodeSelect: (episodeNumber: number) => void;
 }
 

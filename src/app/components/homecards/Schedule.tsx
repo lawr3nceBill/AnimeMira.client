@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Play, Loader2 } from "lucide-react";
 import Link from "next/link";
-import { env } from "@/config/env";
+import { getSchedule } from "@/utils/animeApi";
 
 interface ScheduleAnime {
   id: string;
@@ -64,22 +64,22 @@ export default function Schedule() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const fetchScheduleForDate = async (date: Date, index: number) => {
-    const dayOfMonth = date.getDate();
-    const url = `${env.apiUrl}/schedule?date=${dayOfMonth}`;
-
     setLoading(prev => new Set(prev).add(index));
 
     try {
-      const response = await fetch(url, { cache: "no-store" });
-      const data = await response.json();
-
-      if (data.success && data.data?.response) {
-        setScheduleData(prev => {
-          const newMap = new Map(prev);
-          newMap.set(index, data.data.response);
-          return newMap;
-        });
-      }
+      const results = await getSchedule(date);
+      const mapped: ScheduleAnime[] = results.map((r) => ({
+        id: r.id,
+        time: r.time,
+        title: r.title,
+        alternativeTitle: "",
+        episode: r.episode,
+      }));
+      setScheduleData(prev => {
+        const newMap = new Map(prev);
+        newMap.set(index, mapped);
+        return newMap;
+      });
     } catch (err) {
       console.error("[Schedule] Failed to fetch schedule:", err);
     } finally {

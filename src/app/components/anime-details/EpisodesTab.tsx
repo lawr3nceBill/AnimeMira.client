@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Captions, Mic } from "lucide-react";
 import EpisodeList from "../EpisodeList";
-import { apiFetch } from "@/utils/api";
-import type { AnimeDetails, Episode, EpisodesApiResponse } from "@/app/types";
+import { getEpisodes } from "@/utils/animeApi";
+import type { AnimeDetails, Episode } from "@/app/types";
 
 interface EpisodesTabProps {
   animeData: AnimeDetails;
@@ -18,12 +18,8 @@ export default function EpisodesTab({ animeData, animeId }: EpisodesTabProps) {
   const [selectedType, setSelectedType] = useState<"sub" | "dub">("sub");
 
   useEffect(() => {
-    apiFetch<EpisodesApiResponse>(`/episodes/${animeId}`)
-      .then((data) => {
-        if (data.success && data.data) {
-          setEpisodes(data.data);
-        }
-      })
+    getEpisodes(animeId)
+      .then(setEpisodes)
       .catch((err) => console.error("Failed to fetch episodes:", err));
   }, [animeId]);
 

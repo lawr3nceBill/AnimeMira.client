@@ -5,8 +5,8 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Loader2, ListOrdered } from "lucide-react";
 import AnimeCard from "@/app/components/homecards/AnimeCard";
-import type { AZListApiResponse, SearchAnime } from "@/app/types";
-import { env } from "@/config/env";
+import type { SearchAnime } from "@/app/types";
+import { getAZList } from "@/utils/animeApi";
 
 // ============================================
 // Constants
@@ -26,12 +26,12 @@ type Letter = (typeof ALPHABET)[number];
 // ============================================
 
 /**
- * Get the API path for a given letter
+ * Get the Shirayuki azlist letter slug for a given letter
  */
-function getApiPath(letter: Letter): string {
-  if (letter === "All") return "/az-list/all";
-  if (letter === "#") return "/az-list/other";
-  return `/az-list/${letter.toLowerCase()}`;
+function getLetterSlug(letter: Letter): string {
+  if (letter === "All") return "all";
+  if (letter === "#") return "other";
+  return letter.toLowerCase();
 }
 
 /**
@@ -118,23 +118,10 @@ export default function AZListClient({ initialLetter }: AZListClientProps) {
   const fetchAnimeList = useCallback(async (letter: Letter, page: number) => {
     setIsLoading(true);
     try {
-      const apiPath = getApiPath(letter);
-      // Build URL with optional page parameter
-      const pageQuery = page > 1 ? `?page=${page}` : "";
-      const apiUrl = `${env.apiUrl}${apiPath}${pageQuery}`;
-
-      const response = await fetch(apiUrl);
-      const data: AZListApiResponse = await response.json();
-
-      if (data.success && data.data) {
-        setResults(data.data.response);
-        setTotalPages(data.data.pageInfo?.totalPages ?? 1);
-        setCurrentPage(data.data.pageInfo?.currentPage ?? 1);
-      } else {
-        setResults([]);
-        setTotalPages(1);
-        setCurrentPage(1);
-      }
+      const data = await getAZList(getLetterSlug(letter), page);
+      setResults(data.response);
+      setTotalPages(data.pageInfo?.totalPages ?? 1);
+      setCurrentPage(data.pageInfo?.currentPage ?? 1);
     } catch (error) {
       console.error("A-Z List fetch error:", error);
       setResults([]);

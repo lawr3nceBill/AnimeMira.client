@@ -87,7 +87,7 @@ export default function CharacterModal({ loading, detail, onClose }: CharacterMo
                       {detail.animeApearances.map((anime) => (
                         <Link
                           key={anime.id}
-                          href={`/anime/${anime.id}`}
+                          href={`/search?q=${encodeURIComponent(anime.title)}`}
                           onClick={onClose}
                           className="bg-[#403f59] rounded-lg overflow-hidden hover:ring-1 hover:ring-[#ffbade]/50 transition-all"
                         >

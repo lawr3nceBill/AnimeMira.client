@@ -1,9 +1,12 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
-import { env } from "@/config/env";
-import type { AnimeDetails, AnimeApiResponse } from "@/app/types";
-import { Star, Clock, Tv, Calendar, Captions, Mic } from "lucide-react";
+import { getAnime } from "@/utils/animeApi";
+import type { AnimeDetails } from "@/app/types";
+import { Star, Clock, Tv, Calendar, Captions, Mic, Bookmark, BookmarkCheck } from "lucide-react";
+import { useWatchlist } from "@/hooks/useWatchlist";
+import { useAuth } from "@/app/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 interface AnimeHoverCardProps {
   animeId: string;
@@ -19,6 +22,9 @@ export default function AnimeHoverCard({
   const [details, setDetails] = useState<AnimeDetails | null>(null);
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
+  const { user } = useAuth();
+  const router = useRouter();
+  const { isInList, toggle } = useWatchlist();
   const [position, setPosition] = useState<"right" | "left">("right");
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -31,14 +37,9 @@ export default function AnimeHoverCard({
     }
     setLoading(true);
     try {
-      const res = await fetch(`${env.apiUrl}/anime/${animeId}`);
-      if (res.ok) {
-        const result: AnimeApiResponse = await res.json();
-        if (result.success && result.data) {
-          cache.set(animeId, result.data);
-          setDetails(result.data);
-        }
-      }
+      const result = await getAnime(animeId);
+      cache.set(animeId, result);
+      setDetails(result);
     } catch {
       // silently fail
     } finally {
@@ -212,13 +213,41 @@ export default function AnimeHoverCard({
                   </div>
                 )}
 
-                {/* Studios */}
-                {details.studios && (
-                  <div className="px-4 pb-3 border-t border-white/5 pt-2">
-                    <span className="text-[10px] text-white/30">Studio: </span>
-                    <span className="text-[10px] text-white/50">{details.studios}</span>
-                  </div>
-                )}
+                {/* Add to List Button */}
+                <div className="px-4 pb-3 border-t border-white/5 pt-2 flex items-center justify-between">
+                  {details.studios && (
+                    <div>
+                      <span className="text-[10px] text-white/30">Studio: </span>
+                      <span className="text-[10px] text-white/50">{details.studios}</span>
+                    </div>
+                  )}
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (!user) { router.push("/login"); return; }
+                      toggle({
+                        animeId,
+                        title: details.title,
+                        poster: details.poster,
+                        type: details.type,
+                        episodes: details.episodes,
+                      });
+                    }}
+                    className={`ml-auto flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full transition-colors ${
+                      isInList(animeId)
+                        ? "bg-[#ffbade]/20 text-[#ffbade]"
+                        : "bg-white/10 text-white/60 hover:bg-white/20 hover:text-white"
+                    }`}
+                    title={isInList(animeId) ? "Remove from list" : "Add to list"}
+                  >
+                    {isInList(animeId) ? (
+                      <><BookmarkCheck className="w-3 h-3" />In List</>
+                    ) : (
+                      <><Bookmark className="w-3 h-3" />Add to List</>
+                    )}
+                  </button>
+                </div>
               </>
             ) : null}
           </div>

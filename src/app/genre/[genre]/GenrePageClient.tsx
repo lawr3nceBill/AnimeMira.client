@@ -6,8 +6,8 @@ import Link from "next/link";
 import { Loader2, Search } from "lucide-react";
 import AnimeCard from "@/app/components/homecards/AnimeCard";
 import Pagination from "@/app/components/Pagination";
-import type { GenreApiResponse, SearchAnime } from "@/app/types";
-import { env } from "@/config/env";
+import type { SearchAnime } from "@/app/types";
+import { getGenre } from "@/utils/animeApi";
 
 interface GenrePageClientProps {
   genre: string;
@@ -32,16 +32,12 @@ export default function GenrePageClient({ genre }: GenrePageClientProps) {
     async (page: number) => {
       setIsLoading(true);
       try {
-        const apiGenre = decodeURIComponent(genre).replace(/-/g, " ");
-        const url = `${env.apiUrl}/genre/${encodeURIComponent(apiGenre)}?page=${page}`;
-        const response = await fetch(url);
-        const data: GenreApiResponse = await response.json();
-
-        if (data.success && data.data) {
-          setResults(data.data.response);
-          setTotalPages(data.data.pageInfo.totalPages);
-          setCurrentPage(data.data.pageInfo.currentPage);
-        }
+        // Shirayuki genres use hyphenated slugs (e.g. "slice-of-life").
+        const apiGenre = decodeURIComponent(genre);
+        const data = await getGenre(apiGenre, page);
+        setResults(data.response);
+        setTotalPages(data.pageInfo.totalPages);
+        setCurrentPage(data.pageInfo.currentPage);
       } catch (error) {
         console.error("Genre fetch error:", error);
       } finally {

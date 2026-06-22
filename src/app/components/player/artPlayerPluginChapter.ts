@@ -20,15 +20,36 @@ export default function artplayerPluginChapter(options: ChapterPluginOptions) {
       };
     }
 
-    // Add simple text labels on hover
+    // Draw a persistent colored band on the timeline for each chapter, plus a
+    // text label that fades in on hover.
     art.on("ready", () => {
       const $progress = art.query(".art-control-progress");
       if (!$progress) return;
+      // The band lives inside the inner bar so its % left/width and 100% height
+      // map to the actual track; the hover label sits above the whole control.
+      const $bar = art.query(".art-control-progress-inner") || $progress;
+
+      const duration = art.duration;
+      if (!duration || !isFinite(duration)) return;
 
       chapters.forEach((chapter) => {
-        const startPercent = (chapter.start / art.duration) * 100;
-        const endPercent = (chapter.end / art.duration) * 100;
+        const startPercent = (chapter.start / duration) * 100;
+        const endPercent = (chapter.end / duration) * 100;
         const widthPercent = endPercent - startPercent;
+        if (widthPercent <= 0) return;
+
+        const $band = document.createElement("div");
+        $band.className = `chapter-band chapter-band-${chapter.title}`;
+        $band.style.cssText = `
+          position: absolute;
+          left: ${startPercent}%;
+          width: ${widthPercent}%;
+          top: 0;
+          height: 100%;
+          pointer-events: none;
+          z-index: 20;
+        `;
+        $bar.appendChild($band);
 
         const $label = document.createElement("div");
         $label.className = `chapter-label chapter-${chapter.title}`;

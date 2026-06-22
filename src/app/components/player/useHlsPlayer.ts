@@ -47,6 +47,7 @@ interface RegisterListenersOptions {
   episodes: { id: string; episodeNumber: number }[];
   autoNext: boolean;
   playNext?: (episodeId: string) => void;
+  onFatalError?: () => void;
 }
 
 export function registerVideoListeners(
@@ -115,20 +116,27 @@ export function createPlayM3u8(refs: HlsPlayerRefs, options: RegisterListenersOp
       refs.hlsInstanceRef.current = hls;
       art.hls = hls;
 
+      let networkRetries = 0;
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (data.fatal) {
           switch (data.type) {
             case Hls.ErrorTypes.NETWORK_ERROR:
-              setTimeout(() => {
-                if (refs.hlsInstanceRef.current) {
-                  try { hls.startLoad(); } catch { /* recovery failed */ }
-                }
-              }, 1000);
+              if (networkRetries < 2) {
+                networkRetries++;
+                setTimeout(() => {
+                  if (refs.hlsInstanceRef.current) {
+                    try { hls.startLoad(); } catch { /* recovery failed */ }
+                  }
+                }, 1000);
+              } else {
+                options.onFatalError?.();
+              }
               break;
             case Hls.ErrorTypes.MEDIA_ERROR:
               try { hls.recoverMediaError(); } catch { /* recovery failed */ }
               break;
             default:
+              options.onFatalError?.();
               break;
           }
         }

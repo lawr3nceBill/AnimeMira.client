@@ -5,14 +5,14 @@ import Image from "next/image";
 import { Loader2 } from "lucide-react";
 import CharacterModal from "./CharacterModal";
 import ActorModal from "./ActorModal";
-import { apiFetch } from "@/utils/api";
+import { getCharacters, getCharacterDetail, getActorDetail } from "@/utils/anilistApi";
 import type { Character, CharacterDetail, ActorDetail } from "@/app/types";
 
 interface CharacterSectionProps {
-  animeId: string;
+  title: string;
 }
 
-export default function CharacterSection({ animeId }: CharacterSectionProps) {
+export default function CharacterSection({ title }: CharacterSectionProps) {
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAll, setShowAll] = useState(false);
@@ -23,29 +23,22 @@ export default function CharacterSection({ animeId }: CharacterSectionProps) {
   const [actorDetail, setActorDetail] = useState<ActorDetail | null>(null);
 
   useEffect(() => {
-    apiFetch<{ status?: boolean; success?: boolean; data?: { response: Character[] } }>(
-      `/characters/${animeId}`
-    )
-      .then((data) => {
-        if ((data.status || data.success) && data.data?.response) {
-          setCharacters(data.data.response);
-        }
-      })
+    if (!title) {
+      setLoading(false);
+      return;
+    }
+    getCharacters(title)
+      .then(setCharacters)
       .catch((err) => console.error("Failed to fetch characters:", err))
       .finally(() => setLoading(false));
-  }, [animeId]);
+  }, [title]);
 
   const handleCharacterClick = async (characterId: string) => {
     setModalType("character");
     setModalLoading(true);
     setCharacterDetail(null);
     try {
-      const data = await apiFetch<{ status?: boolean; success?: boolean; data?: CharacterDetail }>(
-        `/character/${characterId}`
-      );
-      if ((data.status || data.success) && data.data) {
-        setCharacterDetail(data.data);
-      }
+      setCharacterDetail(await getCharacterDetail(characterId));
     } catch (err) {
       console.error("Failed to fetch character detail:", err);
     } finally {
@@ -58,12 +51,7 @@ export default function CharacterSection({ animeId }: CharacterSectionProps) {
     setModalLoading(true);
     setActorDetail(null);
     try {
-      const data = await apiFetch<{ status?: boolean; success?: boolean; data?: ActorDetail }>(
-        `/actor/${actorId}`
-      );
-      if ((data.status || data.success) && data.data) {
-        setActorDetail(data.data);
-      }
+      setActorDetail(await getActorDetail(actorId));
     } catch (err) {
       console.error("Failed to fetch actor detail:", err);
     } finally {

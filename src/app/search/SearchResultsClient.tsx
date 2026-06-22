@@ -6,8 +6,8 @@ import Link from "next/link";
 import { Search, Loader2 } from "lucide-react";
 import AnimeCard from "@/app/components/homecards/AnimeCard";
 import Pagination from "@/app/components/Pagination";
-import type { SearchApiResponse, SearchAnime } from "@/app/types";
-import { env } from "@/config/env";
+import type { SearchAnime } from "@/app/types";
+import { search as searchAnime } from "@/utils/animeApi";
 
 export default function SearchResultsClient() {
   const searchParams = useSearchParams();
@@ -26,18 +26,10 @@ export default function SearchResultsClient() {
 
       setIsLoading(true);
       try {
-        const apiUrl = `${env.apiUrl}/search?keyword=${encodeURIComponent(
-          query
-        )}&page=${page}`;
-
-        const response = await fetch(apiUrl);
-        const data: SearchApiResponse = await response.json();
-
-        if (data.success && data.data) {
-          setResults(data.data.response);
-          setTotalPages(data.data.pageInfo.totalPages);
-          setCurrentPage(data.data.pageInfo.currentPage);
-        }
+        const data = await searchAnime(query, page);
+        setResults(data.response);
+        setTotalPages(data.pageInfo.totalPages);
+        setCurrentPage(data.pageInfo.currentPage);
       } catch (error) {
         console.error("Search error:", error);
       } finally {

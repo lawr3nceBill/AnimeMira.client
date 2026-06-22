@@ -7,19 +7,10 @@ import ContinueWatching from "./components/homecards/ContinueWatching";
 import { HomeData, SectionHeaderProps } from "@/app/types";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { env } from "@/config/env";
+import { getHome } from "@/utils/animeApi";
 
 async function getHomeData(): Promise<HomeData> {
-  const res = await fetch(`${env.apiUrl}/home`, {
-    next: { revalidate: 3600 },
-  });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch anime data");
-  }
-
-  const response = await res.json();
-  return response.data;
+  return getHome();
 }
 
 function SectionHeader({ title, href }: SectionHeaderProps) {
@@ -52,7 +43,7 @@ export default async function Home() {
         trending={data.trending}
         topAiring={data.topAiring}
         mostPopular={data.mostPopular}
-        mostFavorite={data.mostFavorite}
+        newReleases={data.newAdded}
         latestCompleted={data.latestCompleted}
       />
 

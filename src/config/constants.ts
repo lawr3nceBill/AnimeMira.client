@@ -15,12 +15,18 @@ export const GENRE_LIST = [
   "Mecha",
 ] as const;
 
+// hianime streaming providers, in the order hianime lists them. The
+// /episode/servers endpoint returns which are available per episode; the watch
+// UI only enables those. hd-1/hd-2/streamhg return real m3u8 (hd-2 is the
+// default — Cloudflare-worker, open CORS, most reliable). earnvids/doodstream
+// are file-host iframe embeds the hls.js player can't play (they resolve to an
+// iframe, not an m3u8), so selecting them shows "no source".
 export const SERVERS = [
-  // { value: "hd-1", label: "HD-1" },
+  { value: "hd-1", label: "HD-1" },
   { value: "hd-2", label: "HD-2" },
-  // { value: "hd-3", label: "HD-3" },
-  // { value: "megaplay", label: "Megaplay" },
-  // { value: "vidwish", label: "Vidwish" },
+  { value: "streamhg", label: "StreamHG" },
+  { value: "earnvids", label: "Earnvids" },
+  { value: "doodstream", label: "Doodstream" },
 ] as const;
 
 export const CATEGORY_MAP: Record<string, { title: string; apiQuery: string }> = {

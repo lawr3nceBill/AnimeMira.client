@@ -87,7 +87,7 @@ export default function ActorModal({ loading, detail, onClose }: ActorModalProps
                       {detail.voiceActingRoles.map((role) => (
                         <Link
                           key={`${role.anime.id}-${role.character.id}`}
-                          href={`/anime/${role.anime.id}`}
+                          href={`/search?q=${encodeURIComponent(role.anime.title)}`}
                           onClick={onClose}
                           className="bg-[#403f59] rounded-lg overflow-hidden hover:ring-1 hover:ring-[#ffbade]/50 transition-all"
                         >

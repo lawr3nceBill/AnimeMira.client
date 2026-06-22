@@ -17,8 +17,8 @@ export default function RecommendedAnime({ anime }: RecommendedAnimeProps) {
       <h2 className="text-lg font-semibold text-white mb-4">
         Recommended for you
       </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-        {anime.slice(0, 12).map((item) => (
+      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-3">
+        {anime.slice(0, 14).map((item) => (
           <Link
             key={item.id}
             href={`/anime/${item.id}`}
@@ -30,7 +30,7 @@ export default function RecommendedAnime({ anime }: RecommendedAnimeProps) {
                 alt={item.title}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
+                sizes="(max-width: 640px) 33vw, (max-width: 1024px) 20vw, 14vw"
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
                 <Play className="w-10 h-10 text-white opacity-0 group-hover:opacity-100 transition-opacity fill-current" />

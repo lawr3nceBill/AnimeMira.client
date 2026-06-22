@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { HomeData } from "@/app/types";
-import { env } from "@/config/env";
+import { getHome } from "@/utils/animeApi";
 
 export const metadata: Metadata = {
   title: "Browse by Genre",
@@ -17,15 +16,9 @@ const FALLBACK_GENRES = [
 
 async function getGenres(): Promise<string[]> {
   try {
-    const res = await fetch(`${env.apiUrl}/home`, {
-      next: { revalidate: 3600 },
-    });
-    if (res.ok) {
-      const response = await res.json();
-      const data: HomeData = response.data;
-      if (data.genres && data.genres.length > 0) {
-        return data.genres.map((g) => g.name).filter(Boolean);
-      }
+    const data = await getHome();
+    if (data.genres && data.genres.length > 0) {
+      return data.genres.map((g) => g.name).filter(Boolean);
     }
   } catch {
     // fall through to fallback

@@ -2,26 +2,22 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { apiFetch } from "@/utils/api";
-import type { Character, CharactersApiResponse } from "@/app/types";
+import { getCharacters } from "@/utils/anilistApi";
+import type { Character } from "@/app/types";
 
 interface WatchCharactersProps {
-  animeId: string;
+  title: string;
 }
 
-export default function WatchCharacters({ animeId }: WatchCharactersProps) {
+export default function WatchCharacters({ title }: WatchCharactersProps) {
   const [characters, setCharacters] = useState<Character[]>([]);
 
   useEffect(() => {
-    apiFetch<CharactersApiResponse>(`/characters/${animeId}`)
-      .then((data) => {
-        if (data.status && data.data?.response) {
-          setCharacters(data.data.response);
-        }
-      })
+    if (!title) return;
+    getCharacters(title)
+      .then(setCharacters)
       .catch(() => {});
-  }, [animeId]);
+  }, [title]);
 
   if (characters.length === 0) return null;
 
@@ -38,24 +34,19 @@ export default function WatchCharacters({ animeId }: WatchCharactersProps) {
           >
             {/* Character */}
             <div className="flex items-center gap-3 min-w-0">
-              <Link href={`/character/${char.id}`}>
-                <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/10">
-                  <Image
-                    src={char.imageUrl}
-                    alt={char.name}
-                    fill
-                    className="object-cover"
-                    sizes="48px"
-                  />
-                </div>
-              </Link>
+              <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/10">
+                <Image
+                  src={char.imageUrl}
+                  alt={char.name}
+                  fill
+                  className="object-cover"
+                  sizes="48px"
+                />
+              </div>
               <div className="min-w-0">
-                <Link
-                  href={`/character/${char.id}`}
-                  className="text-sm text-white hover:text-[#ffbade] transition-colors truncate block"
-                >
+                <span className="text-sm text-white truncate block">
                   {char.name}
-                </Link>
+                </span>
                 <span className="text-xs text-[#888888]">{char.role}</span>
               </div>
             </div>
@@ -64,29 +55,24 @@ export default function WatchCharacters({ animeId }: WatchCharactersProps) {
             {char.voiceActors?.[0] && (
               <div className="flex items-center gap-3 min-w-0 text-right">
                 <div className="min-w-0">
-                  <Link
-                    href={`/actors/${char.voiceActors[0].id}`}
-                    className="text-sm text-white hover:text-[#ffbade] transition-colors truncate block"
-                  >
+                  <span className="text-sm text-white truncate block">
                     {char.voiceActors[0].name}
-                  </Link>
+                  </span>
                   {char.voiceActors[0].cast && (
                     <span className="text-xs text-[#888888]">
                       {char.voiceActors[0].cast}
                     </span>
                   )}
                 </div>
-                <Link href={`/actors/${char.voiceActors[0].id}`}>
-                  <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/10">
-                    <Image
-                      src={char.voiceActors[0].imageUrl}
-                      alt={char.voiceActors[0].name}
-                      fill
-                      className="object-cover"
-                      sizes="48px"
-                    />
-                  </div>
-                </Link>
+                <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/10">
+                  <Image
+                    src={char.voiceActors[0].imageUrl}
+                    alt={char.voiceActors[0].name}
+                    fill
+                    className="object-cover"
+                    sizes="48px"
+                  />
+                </div>
               </div>
             )}
           </div>

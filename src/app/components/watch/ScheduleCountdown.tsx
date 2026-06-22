@@ -2,27 +2,23 @@
 
 import { useState, useEffect } from "react";
 import { Clock, Rocket } from "lucide-react";
-import { apiFetch } from "@/utils/api";
+import { getNextAiring } from "@/utils/anilistApi";
 
 interface ScheduleCountdownProps {
-  animeId: string;
+  title: string;
 }
 
-interface ScheduleResponse {
-  success: boolean;
-  data: { time: string | null };
-}
-
-export default function ScheduleCountdown({ animeId }: ScheduleCountdownProps) {
+export default function ScheduleCountdown({ title }: ScheduleCountdownProps) {
   const [targetDate, setTargetDate] = useState<Date | null>(null);
   const [countdown, setCountdown] = useState("");
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    apiFetch<ScheduleResponse>(`/schedule/next/${animeId}`)
+    if (!title) return;
+    getNextAiring(title)
       .then((data) => {
-        if (data.success && data.data?.time) {
-          const date = new Date(data.data.time);
+        if (data.time) {
+          const date = new Date(data.time);
           if (!isNaN(date.getTime())) {
             setTargetDate(date);
             setVisible(true);
@@ -30,7 +26,7 @@ export default function ScheduleCountdown({ animeId }: ScheduleCountdownProps) {
         }
       })
       .catch(() => {});
-  }, [animeId]);
+  }, [title]);
 
   useEffect(() => {
     if (!targetDate) return;

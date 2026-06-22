@@ -11,28 +11,18 @@ export default function getChapterStyles(
 
   if (intro && (intro.start !== 0 || intro.end !== 0)) {
     styles += `
-      .art-chapter-intro {
-        background: rgba(255, 215, 0, 0.9) !important;
-        border-left: 2px solid #ffd700;
-        border-right: 2px solid #ffd700;
-      }
-
-      .art-chapter-intro::before {
-        display: none;
+      .chapter-band-intro {
+        background: rgba(255, 215, 0, 0.6);
+        border-radius: 2px;
       }
     `;
   }
 
   if (outro && (outro.start !== 0 || outro.end !== 0)) {
     styles += `
-      .art-chapter-outro {
-        background: rgba(255, 215, 0, 0.9) !important;
-        border-left: 2px solid #ffd700;
-        border-right: 2px solid #ffd700;
-      }
-
-      .art-chapter-outro::before {
-        display: none;
+      .chapter-band-outro {
+        background: rgba(255, 215, 0, 0.6);
+        border-radius: 2px;
       }
     `;
   }
