@@ -15,16 +15,16 @@ export const GENRE_LIST = [
   "Mecha",
 ] as const;
 
-// Streaming servers shown in the watch UI, in display order.
-// megaplay/megaplay-mal come from the anixo provider and return a real m3u8
-// (+ subtitles + intro/outro skip times) played by the custom hls.js Player —
-// megaplay is the default. The rest are hianime servers played as iframe
-// embeds of the host's own player; the hianime /episode/servers endpoint
-// returns which of those are available per episode and the UI only enables
-// those (anixo availability is optimistic — a failed load shows "no source").
+// Streaming servers shown in the watch UI, in display order. All are played
+// as iframe embeds of the host's own player — no proxy, no custom player.
+// vidnest (default) is a public embed service addressed by AniList id
+// (bridged from the hianime slug via AniList title search), so its episode
+// numbering is correct where hianime's sometimes isn't; sub/dub only, and
+// availability is optimistic (a missing episode shows VidNest's own error in
+// the frame). The rest are hianime servers; the hianime /episode/servers
+// endpoint returns which are available per episode and the UI enables those.
 export const SERVERS = [
-  { value: "megaplay", label: "MegaPlay" },
-  { value: "megaplay-mal", label: "MegaPlay-2" },
+  { value: "vidnest", label: "VidNest" },
   { value: "hd-1", label: "HD-1" },
   { value: "hd-2", label: "HD-2" },
   { value: "streamhg", label: "StreamHG" },
