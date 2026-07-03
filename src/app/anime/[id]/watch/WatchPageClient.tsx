@@ -20,12 +20,15 @@ import RecommendedAnime from "@/app/components/watch/RecommendedAnime";
 import WatchCharacters from "@/app/components/watch/WatchCharacters";
 import Comments from "@/app/components/watch/Comments";
 import ExpandableSynopsis from "@/app/components/ExpandableSynopsis";
+import Player from "@/app/components/player/Player";
 import { getAnime, getEpisodes, getServers, getSources } from "@/utils/animeApi";
+import { getAnixoSources, isAnixoServer, ANIXO_SERVERS } from "@/utils/anixoApi";
 import { SERVERS } from "@/config/constants";
 import type {
   StreamData,
   Episode,
   ServersData,
+  ServerInfo,
   AnimeDetails,
 } from "@/app/types";
 
@@ -47,12 +50,12 @@ export default function WatchPageClient({
     return param === "dub" || param === "hsub" ? param : "sub";
   });
   // Server is NOT in the URL — it's a transient playback choice (hosts go down,
-  // and per-server URLs hurt sharing/SEO). Default to hd-2; a legacy ?server=
-  // param is still honored for old links, otherwise the user's last pick is
-  // restored from localStorage (see effect below).
+  // and per-server URLs hurt sharing/SEO). Default to megaplay (anixo m3u8 →
+  // custom player); a legacy ?server= param is still honored for old links,
+  // otherwise the user's last pick is restored from localStorage (see below).
   const [server, setServer] = useState(() => {
     const param = searchParams.get("server");
-    return param && SERVERS.some((s) => s.value === param) ? param : "hd-2";
+    return param && SERVERS.some((s) => s.value === param) ? param : "megaplay";
   });
   const [streamData, setStreamData] = useState<StreamData | null>(null);
   const [episodes, setEpisodes] = useState<Episode[]>([]);
@@ -90,7 +93,30 @@ export default function WatchPageClient({
     const epData = episodes.find((ep) => ep.episodeNumber === episodeNum);
     if (!epData) return;
     getServers(animeId, episodeNum)
-      .then((d) => {
+      .then((raw) => {
+        // The anixo (MegaPlay) servers aren't in hianime's server list — append
+        // them optimistically: always for sub, and for dub only when hianime
+        // reports dub too (so the DUB row doesn't appear for sub-only anime).
+        // If MegaPlay lacks the episode, the source load fails and the UI shows
+        // "No video source available".
+        const anixoEntries = (
+          category: "sub" | "dub",
+          offset: number
+        ): ServerInfo[] =>
+          ANIXO_SERVERS.map((name, i) => ({
+            index: offset + i,
+            type: category,
+            id: offset + i,
+            name,
+          }));
+        const d: ServersData = {
+          ...raw,
+          sub: [...raw.sub, ...anixoEntries("sub", raw.sub.length)],
+          dub:
+            raw.dub.length > 0
+              ? [...raw.dub, ...anixoEntries("dub", raw.dub.length)]
+              : raw.dub,
+        };
         setAvailableServers(d);
         // If the current category has no servers for this episode, fall back to
         // one that does (sub > hsub > dub). hianime exposes sub/dub/hsub.
@@ -113,15 +139,29 @@ export default function WatchPageClient({
       return;
     }
     if (episodes.length === 0) return;
+    // Anixo servers resolve the anime via AniList title search, so they need
+    // the anime info first — keep the loader up until it arrives (the effect
+    // reruns when animeInfo loads).
+    if (isAnixoServer(server) && !animeInfo?.title) return;
     setLoading(true);
 
     // Load only the selected server — no auto-fallback. If it fails, the user
     // picks another server manually.
-    getSources(animeId, episodeNum, server, type)
+    const load = isAnixoServer(server)
+      ? getAnixoSources({
+          animeId,
+          title: animeInfo?.title ?? "",
+          altTitle: animeInfo?.alternativeTitle,
+          ep: episodeNum,
+          server,
+          category: type,
+        })
+      : getSources(animeId, episodeNum, server, type);
+    load
       .then((d) => setStreamData(d))
       .catch(() => setStreamData(null))
       .finally(() => setLoading(false));
-  }, [animeId, episode, episodes, type, server, availableServers]);
+  }, [animeId, episode, episodes, type, server, availableServers, animeInfo]);
 
   /* ── handlers ──────────────────────────────────── */
   const handleEpisodeChange = useCallback(
@@ -285,21 +325,49 @@ export default function WatchPageClient({
                     )}
 
                     {streamData?.link ? (
-                      // Every server is embedded as the host's own player in an
-                      // <iframe>. NOTE: no `sandbox` attr — some hosts detect a
-                      // sandboxed iframe and refuse to play. The cost is the embed
-                      // can navigate the top window; accepted in exchange for
-                      // playback.
-                      <div className="relative aspect-video">
-                        <iframe
-                          key={streamData.link.file}
-                          src={streamData.link.file}
-                          className="absolute inset-0 w-full h-full border-0"
-                          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                          allowFullScreen
-                          referrerPolicy="origin"
-                        />
-                      </div>
+                      streamData.link.type === "iframe" ? (
+                        // hianime servers are embedded as the host's own player
+                        // in an <iframe>. NOTE: no `sandbox` attr — some hosts
+                        // detect a sandboxed iframe and refuse to play. The cost
+                        // is the embed can navigate the top window; accepted in
+                        // exchange for playback.
+                        <div className="relative aspect-video">
+                          <iframe
+                            key={streamData.link.file}
+                            src={streamData.link.file}
+                            className="absolute inset-0 w-full h-full border-0"
+                            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                            allowFullScreen
+                            referrerPolicy="origin"
+                          />
+                        </div>
+                      ) : (
+                        // m3u8 sources (anixo/MegaPlay) play in the custom
+                        // hls.js player, routed through the CORS proxy with the
+                        // referer the CDN requires.
+                        <div className="relative aspect-video">
+                          <Player
+                            key={streamData.link.file}
+                            streamUrl={streamData.link.file}
+                            streamType={streamData.link.type}
+                            subtitles={streamData.tracks}
+                            intro={streamData.intro}
+                            outro={streamData.outro}
+                            episodeId={episode}
+                            episodes={episodes}
+                            playNext={(n) => handleEpisodeChange(parseInt(n))}
+                            animeInfo={{
+                              id: animeId,
+                              data_id: animeId,
+                              poster: animeInfo?.poster ?? "",
+                              title: animeInfo?.title ?? "",
+                            }}
+                            episodeNum={episode}
+                            referer={streamData.referer}
+                            onError={() => setStreamData(null)}
+                          />
+                        </div>
+                      )
                     ) : (
                       <div className="aspect-video flex items-center justify-center bg-[#1a1927]">
                         <div className="text-center">
