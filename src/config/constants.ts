@@ -32,6 +32,15 @@ export const SERVERS = [
   { value: "doodstream", label: "Doodstream" },
 ] as const;
 
+// Servers whose embeds keep playing inside a sandboxed iframe (verified
+// per-host). Sandboxing without allow-popups/allow-top-navigation makes the
+// browser block ad popups and page hijacks from the embed. The other hosts
+// DETECT the sandbox attribute and refuse to play (VidNest literally shows
+// "Please Disable Sandbox"), so they must stay unsandboxed — their ads can't
+// be blocked from our side.
+export const SANDBOXED_SERVERS = new Set<string>(["hd-1", "hd-2"]);
+export const IFRAME_SANDBOX = "allow-scripts allow-same-origin allow-forms";
+
 export const CATEGORY_MAP: Record<string, { title: string; apiQuery: string }> = {
   "top-airing": { title: "Top Airing", apiQuery: "top-airing" },
   "most-popular": { title: "Most Popular", apiQuery: "most-popular" },

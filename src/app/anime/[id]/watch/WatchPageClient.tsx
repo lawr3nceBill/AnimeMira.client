@@ -22,7 +22,7 @@ import Comments from "@/app/components/watch/Comments";
 import ExpandableSynopsis from "@/app/components/ExpandableSynopsis";
 import { getAnime, getEpisodes, getServers, getSources } from "@/utils/animeApi";
 import { getVidnestSources, isVidnestServer, VIDNEST_SERVERS } from "@/utils/vidnestApi";
-import { SERVERS } from "@/config/constants";
+import { SERVERS, SANDBOXED_SERVERS, IFRAME_SANDBOX } from "@/config/constants";
 import type {
   StreamData,
   Episode,
@@ -325,10 +325,11 @@ export default function WatchPageClient({
                     {streamData?.link ? (
                       // Every server is embedded as the host's own player in an
                       // <iframe> — hianime servers via their embed URL, VidNest
-                      // via the AniList-id URL built client-side. NOTE: no
-                      // `sandbox` attr — some hosts detect a sandboxed iframe
-                      // and refuse to play. The cost is the embed can navigate
-                      // the top window; accepted in exchange for playback.
+                      // via the AniList-id URL built client-side. Hosts that
+                      // tolerate it are sandboxed so the browser blocks their ad
+                      // popups/page hijacks; the rest detect the sandbox attr
+                      // and refuse to play, so they get no sandbox and their
+                      // ads pass through (see SANDBOXED_SERVERS).
                       <div className="relative aspect-video">
                         <iframe
                           key={streamData.link.file}
@@ -337,6 +338,11 @@ export default function WatchPageClient({
                           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                           allowFullScreen
                           referrerPolicy="origin"
+                          sandbox={
+                            SANDBOXED_SERVERS.has(streamData.server)
+                              ? IFRAME_SANDBOX
+                              : undefined
+                          }
                         />
                       </div>
                     ) : (
